@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SOLARIS MARINE — Sunlit Island, Lagoon &amp; Water Sports | Maldives</title>
+  <title>SOLARIS MARINE — Private Atoll Charters &amp; Jet Ski | Maldives</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --sand: #fbf5e8;
-      --sand-warm: #efe2c6;
-      --palm: #0c3b36;
-      --lagoon: #09748b;
-      --turquoise: #18c7c2;
-      --coral: #e86f52;
-      --gold: #dfa024;
-      --ink: #0b2629;
-      --ink-soft: #3f5d61;
+      --bg: #050d12;
+      --surface: #0b1820;
+      --teak: #17120e;
+      --ivory: #f6f1e7;
+      --sand-gold: #d8b26e;
+      --lagoon-glow: #38cfd6;
+      --ink-muted: #b3c2c9;
+      --line: rgba(246, 241, 231, 0.14);
+      --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
       --scroll-p: 0;
     }
 
@@ -25,392 +25,453 @@
     html { scroll-behavior: smooth; }
 
     body {
-      background: var(--sand);
-      color: var(--ink);
+      background: var(--bg);
+      color: var(--ivory);
       font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: hidden;
-      line-height: 1.55;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
     .serif { font-family: 'Cormorant Garamond', serif; }
 
-    /* Sun-Ray Progress Ribbon */
-    .tide-bar {
+    /* Hairline Horizon Progress */
+    .horizon-bar {
       position: fixed;
       top: 0; left: 0; right: 0;
-      height: 4px;
-      z-index: 100;
-      background: rgba(11, 38, 41, 0.08);
+      height: 2px;
+      z-index: 120;
+      background: rgba(255, 255, 255, 0.06);
     }
-    .tide-bar-fill {
+    .horizon-fill {
       height: 100%;
       width: calc(var(--scroll-p) * 100%);
-      background: linear-gradient(90deg, var(--coral), var(--gold), var(--turquoise), var(--lagoon));
-      transition: width 0.07s linear;
+      background: linear-gradient(90deg, var(--sand-gold), var(--lagoon-glow));
     }
 
-    /* Tropical Editorial Top Bar */
+    /* Editorial Resort Header */
     header {
       position: fixed;
-      top: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(1160px, 94vw);
-      z-index: 80;
+      top: 0; left: 0; right: 0;
+      z-index: 90;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 22px;
-      border-radius: 999px;
-      background: rgba(251, 245, 232, 0.84);
-      backdrop-filter: blur(18px);
-      border: 1px solid rgba(11, 38, 41, 0.12);
-      box-shadow: 0 12px 32px rgba(11, 38, 41, 0.08);
+      padding: 18px 6vw;
+      background: rgba(5, 13, 18, 0.58);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+      transition: background 0.35s var(--ease-lux);
     }
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
       font-size: 12px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--palm);
-    }
-    .brand-dot {
-      width: 10px; height: 10px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #ffe08a, var(--coral));
-    }
-    .nav-links { display: flex; gap: 22px; font-size: 13px; font-weight: 500; color: var(--ink-soft); }
-    .nav-links a { color: inherit; text-decoration: none; transition: color 0.2s; }
-    .nav-links a:hover { color: var(--lagoon); }
-    .wa-pill {
-      background: var(--palm);
-      color: var(--sand);
       font-weight: 600;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--ivory);
+    }
+    .brand span { color: var(--sand-gold); }
+    .nav-links {
+      display: flex;
+      gap: 28px;
       font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .nav-links a {
+      color: inherit;
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 3px;
+      transition: color 0.25s ease;
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: 0;
+      width: 0; height: 1px;
+      background: var(--sand-gold);
+      transition: width 0.3s var(--ease-lux);
+    }
+    .nav-links a:hover { color: var(--ivory); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .wa-btn {
+      border: 1px solid rgba(216, 178, 110, 0.65);
+      background: rgba(216, 178, 110, 0.12);
+      color: var(--sand-gold);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
       padding: 10px 18px;
       border-radius: 999px;
       text-decoration: none;
-      transition: transform 0.2s, background 0.2s;
+      transition: all 0.3s var(--ease-lux);
     }
-    .wa-pill:hover { background: var(--lagoon); transform: translateY(-1px); }
+    .wa-btn:hover {
+      background: var(--sand-gold);
+      color: var(--bg);
+    }
 
-    /* 1. 3D SUNLIT LAGOON & WATER-CAUSTICS HERO */
-    .island-hero {
+    /* 1. LUXURY JET-SKI & MALDIVES ISLAND HERO */
+    .lux-hero {
       position: relative;
       min-height: 100vh;
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      align-items: center;
-      gap: 32px;
-      padding: 108px 6vw 116px;
-      background:
-        radial-gradient(circle at 82% 18%, rgba(255, 212, 102, 0.55), transparent 36%),
-        radial-gradient(circle at 18% 85%, rgba(24, 199, 194, 0.25), transparent 45%),
-        linear-gradient(155deg, #fffaf0 0%, #f4ead4 52%, #dff4f2 100%);
+      display: flex;
+      align-items: flex-end;
+      padding: 120px 6vw 116px;
       overflow: hidden;
     }
-    .hero-copy { position: relative; z-index: 3; }
-    .island-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: rgba(12, 59, 54, 0.08);
-      border: 1px solid rgba(12, 59, 54, 0.16);
-      color: var(--palm);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      margin-bottom: 18px;
+    .hero-media-wrap {
+      position: absolute;
+      inset: -4%;
+      z-index: 0;
+      transform: translate3d(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -10px), 0) scale(1.06);
+      transition: transform 0.45s var(--ease-lux);
+      will-change: transform;
     }
-    h1.hero-display {
-      font-size: clamp(3.3rem, 6.8vw, 5.9rem);
-      line-height: 0.96;
-      font-weight: 600;
-      color: var(--palm);
-      margin-bottom: 20px;
-    }
-    h1.hero-display span {
-      font-style: italic;
-      color: var(--lagoon);
-      display: block;
-    }
-    .hero-desc {
-      color: var(--ink-soft);
-      font-size: 16px;
-      max-width: 490px;
-      margin-bottom: 28px;
-    }
-    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-    .btn-coral {
-      background: linear-gradient(135deg, var(--coral), #f38d58);
-      color: #fff;
-      padding: 14px 24px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 13px;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      box-shadow: 0 12px 24px rgba(232, 111, 82, 0.26);
-      transition: transform 0.22s ease;
-    }
-    .btn-coral:hover { transform: translateY(-2px); }
-    .btn-outline-palm {
-      background: rgba(255, 255, 255, 0.65);
-      color: var(--palm);
-      padding: 14px 22px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 13px;
-      text-decoration: none;
-      border: 1px solid rgba(12, 59, 54, 0.22);
-      cursor: pointer;
-      transition: transform 0.22s ease, background 0.22s ease;
-    }
-    .btn-outline-palm:hover { background: #fff; transform: translateY(-2px); }
-
-    /* 3D Lagoon Window Frame */
-    .lagoon-3d-frame {
-      position: relative;
-      z-index: 2;
-      height: min(64vh, 540px);
-      border-radius: 36px;
-      overflow: hidden;
-      border: 2px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 28px 70px rgba(9, 116, 139, 0.24);
-      background: linear-gradient(180deg, #5ce6e6 0%, #1198b0 48%, #07495c 100%);
-    }
-    #lagoonCanvas {
+    .hero-media {
       width: 100%;
       height: 100%;
-      display: block;
-      touch-action: none;
+      object-fit: cover;
+      filter: brightness(0.76) contrast(1.06) saturate(1.12);
     }
-    .frame-pill {
+    .hero-vignette {
       position: absolute;
-      bottom: 18px;
-      left: 18px;
-      z-index: 4;
-      background: rgba(251, 245, 232, 0.9);
-      color: var(--palm);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(180deg, rgba(5, 13, 18, 0.52) 0%, rgba(5, 13, 18, 0.15) 45%, rgba(5, 13, 18, 0.9) 100%),
+        linear-gradient(90deg, rgba(5, 13, 18, 0.72) 0%, rgba(5, 13, 18, 0.18) 65%);
+    }
+    #sunCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
       pointer-events: none;
     }
-
-    /* 2. HORIZONTAL DRIFT AS SCROLL STAGE */
-    .drift-section {
+    .hero-content {
       position: relative;
-      height: 260vh;
-      background: linear-gradient(180deg, #dff4f2 0%, #cdece9 100%);
+      z-index: 3;
+      max-width: 720px;
+      transform: translate3d(calc(var(--px, 0) * 8px), calc(var(--py, 0) * 6px), 0);
+      transition: transform 0.5s var(--ease-lux);
     }
-    .drift-sticky {
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 88px 0 96px;
-      overflow: hidden;
+    .kicker {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--sand-gold);
+      margin-bottom: 16px;
+      opacity: 0;
+      transform: translateY(18px);
+      animation: riseIn 0.9s var(--ease-lux) 0.1s forwards;
     }
-    .drift-header {
-      padding: 0 6vw 24px;
+    h1.hero-heading {
+      font-size: clamp(3.4rem, 8.2vw, 6.8rem);
+      line-height: 0.95;
+      font-weight: 400;
+      color: var(--ivory);
+      margin-bottom: 20px;
+      opacity: 0;
+      transform: translateY(24px);
+      animation: riseIn 1s var(--ease-lux) 0.22s forwards;
+    }
+    h1.hero-heading em {
+      font-style: italic;
+      color: var(--sand-gold);
+    }
+    .hero-lead {
+      font-size: clamp(1rem, 1.7vw, 1.15rem);
+      color: var(--ink-muted);
+      max-width: 520px;
+      margin-bottom: 32px;
+      font-weight: 300;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: riseIn 1s var(--ease-lux) 0.35s forwards;
+    }
+    .hero-cta-group {
       display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
+      gap: 14px;
       flex-wrap: wrap;
-      gap: 16px;
+      opacity: 0;
+      transform: translateY(18px);
+      animation: riseIn 1s var(--ease-lux) 0.48s forwards;
     }
-    .drift-track {
-      display: flex;
-      gap: 28px;
-      padding: 0 6vw;
-      will-change: transform;
-      transform: translateX(calc(var(--drift-x, 0) * -1px));
-    }
-    .drift-card {
-      flex: 0 0 min(78vw, 660px);
-      height: min(56vh, 450px);
-      border-radius: 32px;
-      overflow: hidden;
-      position: relative;
-      border: 2px solid rgba(255, 255, 255, 0.8);
-      box-shadow: 0 22px 50px rgba(11, 38, 41, 0.14);
-    }
-    .drift-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.7s ease;
-    }
-    .drift-card:hover img { transform: scale(1.05); }
-    .drift-caption {
-      position: absolute;
-      inset: auto 0 0 0;
-      padding: 26px 28px;
-      background: linear-gradient(180deg, transparent 0%, rgba(6, 36, 42, 0.88) 100%);
-      color: #fff;
-    }
-    .drift-caption h3 { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 500; margin-bottom: 4px; }
-    .drift-caption p { font-size: 13px; color: #d8f3f1; max-width: 480px; }
-
-    /* 3. SPATIAL BROWSING (Tactile Mosaic Grid + Live Trip Cart) */
-    .spatial-beach {
-      padding: 104px 6vw;
-      background: var(--sand);
-    }
-    .head-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 38px;
-    }
-    .spatial-layout {
-      display: grid;
-      grid-template-columns: 1.5fr 0.85fr;
-      gap: 30px;
-      align-items: start;
-    }
-    .mosaic-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
-    .island-tile {
-      background: #fffdf8;
-      border: 1px solid rgba(12, 59, 54, 0.13);
-      border-radius: 26px;
-      overflow: hidden;
-      box-shadow: 0 12px 28px rgba(11, 38, 41, 0.06);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
-      display: flex;
-      flex-direction: column;
-    }
-    .island-tile:hover {
-      transform: translateY(-7px) rotate(-0.4deg);
-      box-shadow: 0 22px 42px rgba(9, 116, 139, 0.16);
-    }
-    .tile-photo-wrap {
-      height: 196px;
-      overflow: hidden;
-      position: relative;
-    }
-    .tile-photo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.65s ease;
-    }
-    .island-tile:hover .tile-photo-wrap img { transform: scale(1.08); }
-    .tile-pill {
-      position: absolute;
-      top: 12px; left: 12px;
-      background: rgba(251, 245, 232, 0.92);
-      color: var(--palm);
-      font-size: 10px;
+    .btn-gold-solid {
+      background: var(--sand-gold);
+      color: var(--bg);
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      padding: 5px 11px;
+      padding: 14px 26px;
       border-radius: 999px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.3s var(--ease-lux), box-shadow 0.3s var(--ease-lux);
     }
-    .tile-body {
-      padding: 18px 20px 20px;
+    .btn-gold-solid:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(216, 178, 110, 0.28);
+    }
+    .btn-glass {
+      background: rgba(246, 241, 231, 0.08);
+      color: var(--ivory);
+      border: 1px solid rgba(246, 241, 231, 0.28);
+      backdrop-filter: blur(10px);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 14px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+    .btn-glass:hover {
+      background: rgba(246, 241, 231, 0.16);
+      border-color: var(--ivory);
+    }
+
+    @keyframes riseIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 2. TRANSITION AS SCROLL — FULL-BLEED CINEMATIC CROSS-DISSOLVE */
+    .cinema-scroll {
+      position: relative;
+      height: 260vh;
+      background: var(--bg);
+    }
+    .cinema-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      padding: 0 6vw;
+    }
+    .cinema-bg-layer {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transform: scale(1.09);
+      transition: opacity 0.85s var(--ease-lux), transform 1.2s var(--ease-lux);
+    }
+    .cinema-bg-layer.is-active {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .cinema-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(5, 13, 18, 0.88) 0%, rgba(5, 13, 18, 0.56) 52%, rgba(5, 13, 18, 0.32) 100%);
+    }
+    .cinema-panel {
+      position: relative;
+      z-index: 3;
+      max-width: 560px;
+      padding: 36px;
+      border-radius: 28px;
+      background: rgba(9, 21, 29, 0.68);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+    }
+    .cinema-step {
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--lagoon-glow);
+      margin-bottom: 10px;
+    }
+    .cinema-title {
+      font-size: clamp(2.4rem, 4.6vw, 4rem);
+      line-height: 1.02;
+      font-weight: 400;
+      margin-bottom: 14px;
+    }
+    .cinema-copy {
+      color: var(--ink-muted);
+      font-size: 15px;
+      margin-bottom: 24px;
+      font-weight: 300;
+    }
+    .cinema-pills {
+      display: flex;
+      gap: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+    .pill-num { font-size: 22px; font-weight: 600; color: var(--sand-gold); }
+    .pill-txt { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted); }
+
+    /* 3. SPATIAL BROWSING — EDITORIAL ATELIER CARDS + BOOKING BAG */
+    .atelier-section {
+      padding: 112px 6vw;
+      background: linear-gradient(180deg, var(--bg) 0%, #08151d 100%);
+      border-top: 1px solid var(--line);
+    }
+    .section-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 44px;
+    }
+    .atelier-layout {
+      display: grid;
+      grid-template-columns: 1.55fr 0.85fr;
+      gap: 34px;
+      align-items: start;
+    }
+    .atelier-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .lux-card {
+      background: rgba(13, 27, 36, 0.72);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.45s var(--ease-lux), border-color 0.35s ease;
+    }
+    .lux-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(216, 178, 110, 0.45);
+    }
+    .lux-card-media {
+      height: 220px;
+      overflow: hidden;
+      position: relative;
+    }
+    .lux-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.85s var(--ease-lux);
+    }
+    .lux-card:hover .lux-card-media img {
+      transform: scale(1.07);
+    }
+    .lux-card-body {
+      padding: 20px 22px 22px;
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
     }
-    .tile-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .tile-price { font-weight: 700; color: var(--coral); font-size: 16px; }
-    .tile-btn {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 14px;
-      border: 1.5px solid var(--palm);
-      background: transparent;
-      color: var(--palm);
-      font-weight: 600;
+    .lux-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .lux-card-sub {
       font-size: 13px;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      color: var(--ink-muted);
+      font-weight: 300;
+      margin-top: 4px;
     }
-    .tile-btn:hover { background: rgba(12, 59, 54, 0.06); }
-    .tile-btn.picked {
-      background: var(--lagoon);
-      border-color: var(--lagoon);
-      color: #fff;
+    .lux-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--sand-gold);
+      white-space: nowrap;
+    }
+    .lux-select-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(246, 241, 231, 0.24);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ivory);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.28s var(--ease-lux);
+    }
+    .lux-select-btn:hover {
+      border-color: var(--sand-gold);
+      color: var(--sand-gold);
+    }
+    .lux-select-btn.is-picked {
+      background: var(--sand-gold);
+      border-color: var(--sand-gold);
+      color: var(--bg);
     }
 
-    .beach-bag {
-      background: #fffdf8;
-      border: 1.5px solid rgba(12, 59, 54, 0.16);
-      border-radius: 28px;
-      padding: 26px;
+    .concierge-bag {
+      background: rgba(11, 24, 32, 0.88);
+      border: 1px solid rgba(216, 178, 110, 0.28);
+      border-radius: 26px;
+      padding: 28px;
       position: sticky;
-      top: 90px;
-      box-shadow: 0 18px 40px rgba(11, 38, 41, 0.08);
+      top: 96px;
+      backdrop-filter: blur(18px);
     }
-    .bag-list {
-      margin: 16px 0;
+    .bag-entries {
+      margin: 18px 0;
       display: flex;
       flex-direction: column;
       gap: 10px;
       max-height: 240px;
       overflow-y: auto;
     }
-    .bag-item {
+    .bag-entry {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 13px;
+      padding: 11px 14px;
       border-radius: 14px;
-      background: var(--sand);
+      background: rgba(255, 255, 255, 0.04);
       font-size: 13px;
-      font-weight: 500;
     }
-    .bag-sum {
+    .bag-footer-total {
       display: flex;
       justify-content: space-between;
-      font-size: 19px;
-      font-weight: 700;
-      padding-top: 14px;
-      border-top: 1px solid rgba(11, 38, 41, 0.12);
-      margin-bottom: 16px;
+      align-items: baseline;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      margin-bottom: 18px;
     }
 
-    /* 4. TOUCHABLE CORAL & SANDBANK MAGNIFYING LENS */
-    .touch-lagoon {
-      padding: 96px 6vw 132px;
-      background: linear-gradient(180deg, var(--sand) 0%, #e7f6f4 100%);
+    /* 4. TOUCHABLE SURFACE — REEF & SANDBANK LENS */
+    .surface-lens-sec {
+      padding: 104px 6vw 136px;
+      border-top: 1px solid var(--line);
+      background: var(--bg);
     }
-    .lens-canvas-box {
+    .lens-frame {
       position: relative;
-      height: min(68vh, 540px);
-      border-radius: 34px;
+      height: min(68vh, 560px);
+      border-radius: 30px;
       overflow: hidden;
-      border: 3px solid #fff;
-      box-shadow: 0 24px 60px rgba(9, 116, 139, 0.18);
-      cursor: none;
+      border: 1px solid rgba(246, 241, 231, 0.22);
+      cursor: crosshair;
       touch-action: none;
       user-select: none;
     }
-    .base-shore, .zoom-shore {
+    .lens-base-img, .lens-focus-img {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -418,492 +479,455 @@
       object-fit: cover;
       pointer-events: none;
     }
-    .zoom-shore {
-      clip-path: circle(132px at var(--lx, 52%) var(--ly, 48%));
-      transform-origin: var(--lx, 52%) var(--ly, 48%);
-      transform: scale(1.22);
-      filter: saturate(1.28) contrast(1.08);
+    .lens-focus-img {
+      clip-path: circle(128px at var(--lx, 55%) var(--ly, 46%));
+      filter: brightness(1.12) contrast(1.14) saturate(1.25);
     }
-    .loupe-ring {
+    .lens-circle {
       position: absolute;
-      width: 264px;
-      height: 264px;
+      width: 256px;
+      height: 256px;
       border-radius: 50%;
-      border: 3px solid #fff;
-      box-shadow: 0 0 0 2px var(--gold), 0 14px 34px rgba(0, 0, 0, 0.25);
-      transform: translate(calc(var(--lx, 52%) - 132px), calc(var(--ly, 48%) - 132px));
+      border: 1.5px solid var(--sand-gold);
+      box-shadow: 0 0 0 9999px rgba(5, 13, 18, 0.26);
+      transform: translate(calc(var(--lx, 55%) - 128px), calc(var(--ly, 46%) - 128px));
       pointer-events: none;
       z-index: 4;
+      transition: transform 0.05s linear;
     }
-    .loupe-pill {
+    .lens-caption {
       position: absolute;
       bottom: -30px;
       left: 50%;
       transform: translateX(-50%);
-      background: var(--palm);
-      color: var(--sand);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 4px 12px;
+      background: rgba(5, 13, 18, 0.9);
+      color: var(--sand-gold);
+      border: 1px solid rgba(216, 178, 110, 0.4);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 5px 12px;
       border-radius: 999px;
       white-space: nowrap;
     }
-    .shore-offer-card {
+    .rate-overlay-card {
       position: absolute;
-      left: 22px;
-      bottom: 22px;
-      z-index: 5;
-      background: rgba(251, 245, 232, 0.94);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(12, 59, 54, 0.16);
-      border-radius: 24px;
-      padding: 18px 22px;
-      max-width: 295px;
-      box-shadow: 0 14px 32px rgba(11, 38, 41, 0.14);
+      right: 24px;
+      bottom: 24px;
+      z-index: 6;
+      max-width: 290px;
+      padding: 22px 24px;
+      border-radius: 22px;
+      background: rgba(8, 19, 27, 0.84);
+      border: 1px solid rgba(216, 178, 110, 0.35);
+      backdrop-filter: blur(16px);
     }
 
-    /* Floating Island Dock */
-    .island-dock {
+    /* Floating Bottom Dock */
+    .dock-bar {
       position: fixed;
       bottom: 18px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 90;
+      z-index: 95;
       display: flex;
       gap: 6px;
       padding: 6px;
       border-radius: 999px;
-      background: rgba(12, 59, 54, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(16px);
+      background: rgba(9, 21, 29, 0.88);
+      border: 1px solid rgba(246, 241, 231, 0.2);
+      backdrop-filter: blur(18px);
       max-width: 94vw;
       overflow-x: auto;
     }
-    .dock-item {
+    .dock-btn {
       background: transparent;
-      color: #d8f1ee;
+      color: var(--ink-muted);
       border: none;
       padding: 8px 14px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 500;
+      letter-spacing: 0.06em;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.2s;
+      transition: all 0.25s ease;
     }
-    .dock-item.active {
-      background: var(--gold);
-      color: var(--ink);
+    .dock-btn.is-current {
+      background: var(--sand-gold);
+      color: var(--bg);
       font-weight: 700;
     }
 
     @media (max-width: 920px) {
       .nav-links { display: none; }
-      .island-hero { grid-template-columns: 1fr; padding-top: 96px; }
-      .lagoon-3d-frame { height: 42vh; }
-      .spatial-layout { grid-template-columns: 1fr; }
-      .mosaic-grid { grid-template-columns: 1fr; }
-      .beach-bag { position: static; }
-      .shore-offer-card { left: 14px; right: 14px; bottom: 14px; max-width: none; }
+      .atelier-layout { grid-template-columns: 1fr; }
+      .atelier-grid { grid-template-columns: 1fr; }
+      .concierge-bag { position: static; }
+      .rate-overlay-card { left: 16px; right: 16px; bottom: 16px; max-width: none; }
     }
   </style>
 </head>
 <body>
-  <div class="tide-bar"><div class="tide-bar-fill"></div></div>
+  <div class="horizon-bar"><div class="horizon-fill"></div></div>
 
   <header>
-    <div class="brand"><span class="brand-dot"></span>SOLARIS MARINE</div>
+    <div class="brand">SOLARIS <span>MARINE</span></div>
     <nav class="nav-links">
-      <a href="#hero">Lagoon 3D</a>
-      <a href="#drift-stage">Tide Drift</a>
-      <a href="#spatial-beach">Experiences</a>
-      <a href="#touch-lagoon">Coral Lens</a>
+      <a href="#hero">Sanctuary</a>
+      <a href="#cinema-scroll">Chapters</a>
+      <a href="#atelier">Charters</a>
+      <a href="#surface-lens">Lens</a>
     </nav>
-    <a class="wa-pill" href="https://wa.me/9607725955?text=Assalaamu%20Alaikum!%20I%20would%20like%20to%20book%20a%20beach%20or%20water%20sports%20trip%20with%20SOLARIS%20MARINE." target="_blank">WhatsApp Booking</a>
+    <a class="wa-btn" href="https://wa.me/9607725955?text=Assalaamu%20Alaikum!%20I%20would%20like%20to%20inquire%20about%20private%20charters%20and%20jet%20ski%20sessions%20with%20SOLARIS%20MARINE." target="_blank">WhatsApp Concierge</a>
   </header>
 
-  <!-- 1. 3D SUNLIT LAGOON & WATER CAUSTICS HERO -->
-  <section id="hero" class="island-hero">
-    <div class="hero-copy">
-      <div class="island-tag">Maldives Atolls • Beach &amp; Sea Club</div>
-      <h1 class="hero-display serif">Barefoot Days, <span>Turquoise Tides.</span></h1>
-      <p class="hero-desc">Sunlit sandbank escapes, guided reef snorkeling, jet ski &amp; foil runs, and palm-fringed beach charters with direct WhatsApp reservations.</p>
-      <div class="hero-actions">
-        <a class="btn-coral" href="#spatial-beach">Plan Beach &amp; Sea Trip</a>
-        <a class="btn-outline-palm" href="#touch-lagoon">Zoom Coral Lens</a>
-      </div>
+  <!-- 1. LUXURY JET-SKIING & TROPICAL ISLAND HERO -->
+  <section id="hero" class="lux-hero" style="--px: 0; --py: 0;">
+    <div class="hero-media-wrap">
+      <img class="hero-media" src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1800&q=88" alt="Luxury Maldivian island overwater villas and crystal lagoon" />
     </div>
+    <div class="hero-vignette"></div>
+    <canvas id="sunCanvas"></canvas>
 
-    <div class="lagoon-3d-frame">
-      <canvas id="lagoonCanvas"></canvas>
-      <div class="frame-pill">Move pointer or touch to steer sun &amp; swells</div>
+    <div class="hero-content">
+      <div class="kicker">Maldives Atolls • Private Marine Club</div>
+      <h1 class="hero-heading serif">Sculpted by <em>Tide &amp; Sun.</em></h1>
+      <p class="hero-lead">High-speed personal watercraft, secluded island sandbanks, and private reef expeditions arranged seamlessly via WhatsApp.</p>
+      <div class="hero-cta-group">
+        <a class="btn-gold-solid" href="#atelier">Explore Charters</a>
+        <a class="btn-glass" href="#surface-lens">Inspect Lagoon Lens</a>
+      </div>
     </div>
   </section>
 
-  <!-- 2. HORIZONTAL DRIFT AS SCROLL -->
-  <section id="drift-stage" class="drift-section">
-    <div class="drift-sticky">
-      <div class="drift-header">
-        <div>
-          <div class="island-tag" style="margin-bottom:8px;">Transition as Scroll</div>
-          <h2 class="serif" style="font-size: clamp(2.2rem, 4.2vw, 3.4rem); color: var(--palm); font-weight:600;">Drift Across the Atoll</h2>
+  <!-- 2. TRANSITION AS SCROLL — CINEMATIC CROSS-DISSOLVE -->
+  <section id="cinema-scroll" class="cinema-scroll">
+    <div class="cinema-sticky">
+      <div class="cinema-bg-layer is-active" data-step="0" style="background-image:url('https://images.unsplash.com/photo-1530870110042-98b2cb110834?auto=format&fit=crop&w=1800&q=88')"></div>
+      <div class="cinema-bg-layer" data-step="1" style="background-image:url('https://images.unsplash.com/photo-1573843981883-06b0d12ffa22?auto=format&fit=crop&w=1800&q=88')"></div>
+      <div class="cinema-bg-layer" data-step="2" style="background-image:url('https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?auto=format&fit=crop&w=1800&q=88')"></div>
+      <div class="cinema-scrim"></div>
+
+      <div class="cinema-panel">
+        <div class="cinema-step" id="cStep">Chapter 01 / Transition as Scroll</div>
+        <h2 class="cinema-title serif" id="cTitle">Open-Lagoon Jet Ski Run</h2>
+        <p class="cinema-copy" id="cCopy">Scroll down as the frame dissolves across signature Maldivian moments—from crisp morning jet-ski swells to palm-lined coves and private sandbars.</p>
+        <div class="cinema-pills">
+          <div>
+            <div class="pill-num" id="cStat1">45 min</div>
+            <div class="pill-txt">Guided Run</div>
+          </div>
+          <div>
+            <div class="pill-num" id="cStat2">2 Guests</div>
+            <div class="pill-txt">Per Craft</div>
+          </div>
+          <div>
+            <div class="pill-num" id="cStat3">Direct</div>
+            <div class="pill-txt">WhatsApp Dispatch</div>
+          </div>
         </div>
-        <p style="color: var(--ink-soft); max-width: 390px; font-size: 14px;">Scroll vertically to drift horizontally through white-sand coves, palm beaches, coral reefs, and sunset sea runs.</p>
-      </div>
-
-      <div class="drift-track" id="driftTrack">
-        <article class="drift-card">
-          <img src="https://images.unsplash.com/photo-1573843981883-06b0d12ffa22?auto=format&fit=crop&w=1400&q=85" alt="Tropical Maldives palm beach and crystal water" />
-          <div class="drift-caption">
-            <h3 class="serif">01 • Palm Cove &amp; White Sand</h3>
-            <p>Soft coral sand, leaning palms, and shallow glass-clear water steps from the shore.</p>
-          </div>
-        </article>
-        <article class="drift-card">
-          <img src="https://images.unsplash.com/photo-1583212292454-1fe6229603b7?auto=format&fit=crop&w=1400&q=85" alt="Vibrant underwater coral reef and tropical marine life" />
-          <div class="drift-caption">
-            <h3 class="serif">02 • Living Coral Gardens</h3>
-            <p>Guided drift snorkeling over colorful reef shelves, sea turtles, and manta rays.</p>
-          </div>
-        </article>
-        <article class="drift-card">
-          <img src="https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?auto=format&amp;fit=crop&w=1400&q=85" alt="Aerial view of turquoise island sandbar in the ocean" />
-          <div class="drift-caption">
-            <h3 class="serif">03 • Private Sandbank Escape</h3>
-            <p>Your own secluded sandbar surrounded by electric blue lagoon water and sun loungers.</p>
-          </div>
-        </article>
-        <article class="drift-card">
-          <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1400&q=85" alt="Golden hour tropical beachfront relaxation" />
-          <div class="drift-caption">
-            <h3 class="serif">04 • Golden Hour Shoreline</h3>
-            <p>Warm sunset breezes, water sports wind-down, and effortless WhatsApp trip planning.</p>
-          </div>
-        </article>
       </div>
     </div>
   </section>
 
-  <!-- 3. SPATIAL BROWSING (Mosaic Grid + Trip Bag) -->
-  <section id="spatial-beach" class="spatial-beach">
-    <div class="head-row">
+  <!-- 3. SPATIAL BROWSING — CURATED CHARTER & JET-SKI DECK -->
+  <section id="atelier" class="atelier-section">
+    <div class="section-top">
       <div>
-        <div class="island-tag" style="margin-bottom:8px;">Spatial Browsing</div>
-        <h2 class="serif" style="font-size: clamp(2.2rem, 4.2vw, 3.4rem); color: var(--palm); font-weight:600;">Beach &amp; Water Sports Menu</h2>
+        <div class="kicker" style="margin-bottom: 8px; opacity: 1; transform: none; animation: none;">Spatial Browsing</div>
+        <h2 class="serif" style="font-size: clamp(2.3rem, 4.4vw, 3.5rem); font-weight: 400;">Curated Sea &amp; Island Sessions</h2>
       </div>
-      <p style="color: var(--ink-soft); max-width: 420px; font-size: 14px;">Pick any beach escape or water sports session to build your custom day plan and book directly on WhatsApp.</p>
+      <p style="color: var(--ink-muted); max-width: 410px; font-size: 14px; font-weight: 300;">Select your preferred water sports or island charters to compose a direct WhatsApp reservation.</p>
     </div>
 
-    <div class="spatial-layout">
-      <div class="mosaic-grid" id="mosaicGrid"></div>
+    <div class="atelier-layout">
+      <div class="atelier-grid" id="atelierGrid"></div>
 
-      <aside class="beach-bag">
-        <div class="island-tag" style="margin-bottom:8px;">Direct WhatsApp Plan</div>
-        <h3 class="serif" style="font-size: 28px; color: var(--palm); font-weight:600;">Your Day Pass</h3>
-        <div class="bag-list" id="bagList">
-          <div style="color: var(--ink-soft); font-size: 13px;">No activities added yet. Tap "Select Activity" on any card.</div>
+      <aside class="concierge-bag">
+        <div class="kicker" style="margin-bottom: 6px; opacity: 1; transform: none; animation: none;">Reservation Brief</div>
+        <h3 class="serif" style="font-size: 28px; font-weight: 400;">Selected Charters</h3>
+        <div class="bag-entries" id="bagEntries">
+          <div style="color: var(--ink-muted); font-size: 13px; font-weight: 300;">No sessions selected yet. Tap "Add to Brief" on any experience.</div>
         </div>
-        <div class="bag-sum">
-          <span>Total Estimate</span>
-          <span id="bagSumVal" style="color: var(--coral);">$0</span>
+        <div class="bag-footer-total">
+          <span style="font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted);">Estimated Total</span>
+          <span id="bagSum" class="serif" style="font-size: 30px; font-weight: 600; color: var(--sand-gold);">$0</span>
         </div>
-        <a id="waTripLink" class="btn-coral" style="display:block; text-align:center;" href="https://wa.me/9607725955?text=Assalaamu%20Alaikum!%20I%20would%20like%20to%20book%20a%20beach%20and%20water%20sports%20trip%20with%20SOLARIS%20MARINE." target="_blank">
-          Send Trip via WhatsApp
+        <a id="waBriefBtn" class="btn-gold-solid" style="display: block; text-align: center;" href="https://wa.me/9607725955?text=Assalaamu%20Alaikum!%20I%20would%20like%20to%20book%20with%20SOLARIS%20MARINE." target="_blank">
+          Send Brief on WhatsApp
         </a>
       </aside>
     </div>
   </section>
 
-  <!-- 4. TOUCHABLE SURFACE MAGNIFYING LENS -->
-  <section id="touch-lagoon" class="touch-lagoon">
-    <div class="head-row">
+  <!-- 4. TOUCHABLE SURFACE — REEF & SANDBANK LENS -->
+  <section id="surface-lens" class="surface-lens-sec">
+    <div class="section-top">
       <div>
-        <div class="island-tag" style="margin-bottom:8px;">Touchable Surface</div>
-        <h2 class="serif" style="font-size: clamp(2.2rem, 4.2vw, 3.4rem); color: var(--palm); font-weight:600;">Inspect the Lagoon &amp; Shore</h2>
+        <div class="kicker" style="margin-bottom: 8px; opacity: 1; transform: none; animation: none;">Touchable Surface</div>
+        <h2 class="serif" style="font-size: clamp(2.3rem, 4.4vw, 3.5rem); font-weight: 400;">Lagoon &amp; Atoll Lens</h2>
       </div>
-      <p style="color: var(--ink-soft); max-width: 420px; font-size: 14px;">Drag or move across the tropical shore to magnify turquoise waters and white sand in real time.</p>
+      <p style="color: var(--ink-muted); max-width: 410px; font-size: 14px; font-weight: 300;">Drag or move across the island horizon to sweep the high-clarity optical lens.</p>
     </div>
 
-    <div class="lens-canvas-box" id="lensBox" style="--lx: 56%; --ly: 46%;">
-      <img class="base-shore" src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1600&q=85" alt="Sunny beach waves and golden sand" />
-      <img class="zoom-shore" src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1600&q=85" alt="Magnified view of sunny beach waves and golden sand" />
-      <div class="loupe-ring">
-        <span class="loupe-pill">1.22x Tropical Loupe</span>
+    <div class="lens-frame" id="lensFrame" style="--lx: 56%; --ly: 46%;">
+      <img class="lens-base-img" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=88" alt="Maldives white sand beach and turquoise ocean" />
+      <img class="lens-focus-img" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=88" alt="Enhanced lens view of Maldives white sand beach and turquoise ocean" />
+      <div class="lens-circle">
+        <span class="lens-caption">Optical Lens</span>
       </div>
-      <div class="shore-offer-card">
-        <div style="font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--lagoon);">Full Beach &amp; Water Pass</div>
-        <div class="serif" style="font-size: 32px; font-weight: 700; color: var(--palm); line-height: 1.05; margin: 4px 0;">$340 <span style="font-size: 14px; font-weight: 400; color: var(--ink-soft);">/ group</span></div>
-        <p style="font-size: 12px; color: var(--ink-soft); margin-bottom: 12px;">Sandbank picnic, snorkel gear, paddleboards &amp; island boat transfer.</p>
-        <a class="btn-coral" style="padding: 9px 16px; font-size: 12px; display: inline-block;" href="https://wa.me/9607725955?text=Assalaamu%20Alaikum!%20I%20would%20like%20to%20book%20the%20Full%20Beach%20%26%20Water%20Pass%20(%24340)." target="_blank">Book Pass</a>
+      <div class="rate-overlay-card">
+        <div style="font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--lagoon-glow); font-weight: 600;">Private Sandbank &amp; Jet Ski</div>
+        <div class="serif" style="font-size: 34px; font-weight: 500; color: var(--sand-gold); line-height: 1.05; margin: 6px 0;">$420 <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; color: var(--ink-muted); font-weight: 300;">/ private trip</span></div>
+        <p style="font-size: 12px; color: var(--ink-muted); font-weight: 300; margin-bottom: 14px;">Secluded sandbar drop, jet-ski session, chilled towels &amp; skipper.</p>
+        <a class="btn-gold-solid" style="padding: 10px 18px; font-size: 11px; display: inline-block;" href="https://wa.me/9607725955?text=Assalaamu%20Alaikum!%20I%20would%20like%20to%20book%20the%20Private%20Sandbank%20%26%20Jet%20Ski%20trip%20(%24420)." target="_blank">Reserve on WhatsApp</a>
       </div>
     </div>
   </section>
 
   <!-- Floating Section Dock -->
-  <div class="island-dock" role="navigation" aria-label="Section Dock">
-    <button class="dock-item active" data-target="#hero">Lagoon 3D</button>
-    <button class="dock-item" data-target="#drift-stage">Tide Drift</button>
-    <button class="dock-item" data-target="#spatial-beach">Experiences</button>
-    <button class="dock-item" data-target="#touch-lagoon">Coral Lens</button>
+  <div class="dock-bar" role="navigation" aria-label="Section Navigation">
+    <button class="dock-btn is-current" data-target="#hero">Sanctuary</button>
+    <button class="dock-btn" data-target="#cinema-scroll">Chapters</button>
+    <button class="dock-btn" data-target="#atelier">Charters</button>
+    <button class="dock-btn" data-target="#surface-lens">Lens</button>
   </div>
 
   <script>
-    // 1. 3D Sunlit Lagoon Waves, Floating Catamaran Hull & Underwater Caustics
-    const canvas = document.getElementById('lagoonCanvas');
-    const ctx = canvas.getContext('2d');
-    let pointer = { x: 0, y: 0, tx: 0, ty: 0 };
-    let t = 0;
+    // Subtle Golden Sunbeam & Pointer Depth Motion over Real Jet-Ski / Island Photography
+    const heroEl = document.getElementById('hero');
+    const sunCanvas = document.getElementById('sunCanvas');
+    const sctx = sunCanvas.getContext('2d');
+    let ptr = { x: 0, y: 0, tx: 0, ty: 0 };
+    let tick = 0;
 
-    function resize() {
+    function sizeSunCanvas() {
       const dpr = window.devicePixelRatio || 1;
-      canvas.width = canvas.offsetWidth * dpr;
-      canvas.height = canvas.offsetHeight * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      sunCanvas.width = sunCanvas.offsetWidth * dpr;
+      sunCanvas.height = sunCanvas.offsetHeight * dpr;
+      sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
-    window.addEventListener('resize', resize);
-    resize();
+    window.addEventListener('resize', sizeSunCanvas);
+    sizeSunCanvas();
 
     window.addEventListener('pointermove', (e) => {
       const w = window.innerWidth || 1;
       const h = window.innerHeight || 1;
-      pointer.tx = (e.clientX / w - 0.5) * 2;
-      pointer.ty = (e.clientY / h - 0.5) * 2;
+      ptr.tx = (e.clientX / w - 0.5) * 2;
+      ptr.ty = (e.clientY / h - 0.5) * 2;
     });
 
-    function drawLagoon3D() {
-      t += 0.02;
-      const w = canvas.offsetWidth;
-      const h = canvas.offsetHeight;
-      pointer.x += (pointer.tx - pointer.x) * 0.06;
-      pointer.y += (pointer.ty - pointer.y) * 0.06;
+    function animateSunbeams() {
+      tick += 0.012;
+      const w = sunCanvas.offsetWidth;
+      const h = sunCanvas.offsetHeight;
+      ptr.x += (ptr.tx - ptr.x) * 0.05;
+      ptr.y += (ptr.ty - ptr.y) * 0.05;
 
-      ctx.clearRect(0, 0, w, h);
+      heroEl.style.setProperty('--px', ptr.x.toFixed(3));
+      heroEl.style.setProperty('--py', ptr.y.toFixed(3));
 
-      // Sun & Sky Band
-      const sunX = w * (0.72 + pointer.x * 0.12);
-      const sunY = h * (0.24 + pointer.y * 0.08);
-      const skyGrad = ctx.createLinearGradient(0, 0, 0, h * 0.44);
-      skyGrad.addColorStop(0, '#fff7db');
-      skyGrad.addColorStop(1, '#7cebe6');
-      ctx.fillStyle = skyGrad;
-      ctx.fillRect(0, 0, w, h * 0.44);
+      sctx.clearRect(0, 0, w, h);
 
-      const sunGlow = ctx.createRadialGradient(sunX, sunY, 6, sunX, sunY, 130);
-      sunGlow.addColorStop(0, '#fffdf5');
-      sunGlow.addColorStop(0.28, 'rgba(255, 212, 92, 0.9)');
-      sunGlow.addColorStop(1, 'rgba(255, 212, 92, 0)');
-      ctx.fillStyle = sunGlow;
-      ctx.beginPath();
-      ctx.arc(sunX, sunY, 130, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Lagoon Water Base
-      const waterGrad = ctx.createLinearGradient(0, h * 0.42, 0, h);
-      waterGrad.addColorStop(0, '#22d3cb');
-      waterGrad.addColorStop(0.55, '#0c7c96');
-      waterGrad.addColorStop(1, '#053b4d');
-      ctx.fillStyle = waterGrad;
-      ctx.fillRect(0, h * 0.42, w, h * 0.58);
-
-      // 3D Perspective Wave Swells + Sunlit Foam
-      const lines = 16;
-      for (let i = 0; i < lines; i++) {
-        const p = i / (lines - 1);
-        const yBase = h * (0.43 + Math.pow(p, 1.25) * 0.55) + pointer.y * 14 * p;
-        const amp = 4 + p * 18;
-        ctx.beginPath();
-        for (let x = -20; x <= w + 20; x += 18) {
-          const wave =
-            Math.sin(x * 0.014 + t * (1.4 + p * 0.6) + i * 0.7) * amp +
-            Math.cos(x * 0.007 - t + i) * (amp * 0.4);
-          const px = x + pointer.x * 24 * p;
-          const py = yBase + wave;
-          if (x === -20) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        }
-        ctx.strokeStyle = i % 2 === 0
-          ? `rgba(255, 255, 255, ${0.14 + p * 0.42})`
-          : `rgba(255, 224, 140, ${0.12 + p * 0.28})`;
-        ctx.lineWidth = 1 + p * 2.2;
-        ctx.stroke();
+      // Soft Drifting Sun Rays
+      for (let i = 0; i < 4; i++) {
+        const xStart = w * (0.25 + i * 0.18) + ptr.x * 40 + Math.sin(tick + i) * 24;
+        const grad = sctx.createLinearGradient(xStart, 0, xStart + 160, h * 0.85);
+        grad.addColorStop(0, 'rgba(216, 178, 110, 0.08)');
+        grad.addColorStop(0.55, 'rgba(56, 207, 214, 0.03)');
+        grad.addColorStop(1, 'rgba(5, 13, 18, 0)');
+        sctx.fillStyle = grad;
+        sctx.beginPath();
+        sctx.moveTo(xStart, 0);
+        sctx.lineTo(xStart + 90, 0);
+        sctx.lineTo(xStart + 250, h * 0.85);
+        sctx.lineTo(xStart + 110, h * 0.85);
+        sctx.closePath();
+        sctx.fill();
       }
 
-      // Stylized 3D Floating Catamaran / Sail Silhouette on the Lagoon
-      const boatX = w * (0.52 + pointer.x * 0.14);
-      const boatY = h * 0.46 + Math.sin(t * 1.8) * 6 + pointer.y * 8;
-      const tilt = Math.cos(t * 1.8) * 0.06 + pointer.x * 0.05;
-
-      ctx.save();
-      ctx.translate(boatX, boatY);
-      ctx.rotate(tilt);
-
-      // Triangular Sail
-      ctx.beginPath();
-      ctx.moveTo(0, -68);
-      ctx.lineTo(28, -8);
-      ctx.lineTo(-10, -8);
-      ctx.closePath();
-      ctx.fillStyle = '#fffdf8';
-      ctx.fill();
-
-      // Mast
-      ctx.strokeStyle = '#0c3b36';
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.moveTo(0, -72);
-      ctx.lineTo(0, -2);
-      ctx.stroke();
-
-      // Twin Catamaran Hulls
-      ctx.fillStyle = '#e86f52';
-      ctx.beginPath();
-      ctx.ellipse(-18, 2, 24, 5, 0, 0, Math.PI * 2);
-      ctx.ellipse(18, 5, 26, 5.5, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.restore();
-      requestAnimationFrame(drawLagoon3D);
+      requestAnimationFrame(animateSunbeams);
     }
-    drawLagoon3D();
+    animateSunbeams();
 
-    // 2. Scroll Progress & Horizontal Tide Drift
-    const driftSection = document.getElementById('drift-stage');
-    const driftTrack = document.getElementById('driftTrack');
-    const dockItems = document.querySelectorAll('.dock-item');
+    // Scroll Progress & Full-Bleed Cross-Dissolve Chapters
+    const cinemaSteps = [
+      {
+        step: 'Chapter 01 / Transition as Scroll',
+        title: 'Open-Lagoon Jet Ski Run',
+        copy: 'Scroll down as the frame dissolves across signature Maldivian moments—from crisp morning jet-ski swells to palm-lined coves and private sandbars.',
+        s1: '45 min', s2: '2 Guests', s3: 'Direct'
+      },
+      {
+        step: 'Chapter 02 / Tropical Shoreline',
+        title: 'Palm-Fringed Island Cove',
+        copy: 'Quiet coastal waters framed by coconut palms and warm Indian Ocean breezes, tailored for unhurried private escapes.',
+        s1: '3 hrs', s2: 'Private', s3: 'Custom'
+      },
+      {
+        step: 'Chapter 03 / Secluded Sandbar',
+        title: 'Private Atoll Sandbank',
+        copy: 'Step onto pure white sand surrounded by turquoise shallows, with seamless WhatsApp coordination from dock to return.',
+        s1: 'Half Day', s2: 'Up to 6', s3: 'Instant'
+      }
+    ];
 
-    function onScroll() {
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      const scrollRatio = maxScroll > 0 ? Math.min(Math.max(window.scrollY / maxScroll, 0), 1) : 0;
-      document.documentElement.style.setProperty('--scroll-p', scrollRatio.toFixed(4));
+    const cinemaSection = document.getElementById('cinema-scroll');
+    const bgLayers = document.querySelectorAll('.cinema-bg-layer');
+    const dockBtns = document.querySelectorAll('.dock-btn');
 
-      if (driftSection && driftTrack) {
-        const rect = driftSection.getBoundingClientRect();
-        const travel = rect.height - window.innerHeight;
-        const localP = travel > 0 ? Math.min(Math.max(-rect.top / travel, 0), 1) : 0;
-        const maxShift = Math.max(0, driftTrack.scrollWidth - window.innerWidth + window.innerWidth * 0.06);
-        driftTrack.style.setProperty('--drift-x', (localP * maxShift).toFixed(1));
+    function handleScroll() {
+      const docMax = document.documentElement.scrollHeight - window.innerHeight;
+      const prog = docMax > 0 ? Math.min(Math.max(window.scrollY / docMax, 0), 1) : 0;
+      document.documentElement.style.setProperty('--scroll-p', prog.toFixed(4));
+
+      if (cinemaSection) {
+        const rect = cinemaSection.getBoundingClientRect();
+        const span = rect.height - window.innerHeight;
+        const local = span > 0 ? Math.min(Math.max(-rect.top / span, 0), 0.999) : 0;
+        const activeIdx = Math.min(cinemaSteps.length - 1, Math.floor(local * cinemaSteps.length));
+        const item = cinemaSteps[activeIdx];
+
+        document.getElementById('cStep').textContent = item.step;
+        document.getElementById('cTitle').textContent = item.title;
+        document.getElementById('cCopy').textContent = item.copy;
+        document.getElementById('cStat1').textContent = item.s1;
+        document.getElementById('cStat2').textContent = item.s2;
+        document.getElementById('cStat3').textContent = item.s3;
+
+        bgLayers.forEach((layer, i) => {
+          layer.classList.toggle('is-active', i === activeIdx);
+        });
       }
 
-      dockItems.forEach((btn) => {
-        const el = document.querySelector(btn.dataset.target);
-        if (!el) return;
-        const r = el.getBoundingClientRect();
-        btn.classList.toggle('active', r.top <= window.innerHeight * 0.45 && r.bottom >= window.innerHeight * 0.2);
+      dockBtns.forEach((btn) => {
+        const target = document.querySelector(btn.dataset.target);
+        if (!target) return;
+        const r = target.getBoundingClientRect();
+        btn.classList.toggle('is-current', r.top <= window.innerHeight * 0.45 && r.bottom >= window.innerHeight * 0.2);
       });
     }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
 
-    dockItems.forEach((btn) => {
+    dockBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelector(btn.dataset.target)?.scrollIntoView({ behavior: 'smooth' });
       });
     });
 
-    // 3. Spatial Browsing Mosaic + Live WhatsApp Bag
-    const activities = [
+    // Spatial Browsing Deck + Live WhatsApp Booking Brief
+    const catalog = [
       {
-        id: 'sandbank-day',
-        name: 'Sandbank & Palm Day',
-        badge: 'Beach Escape',
-        price: 260,
-        img: 'https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?auto=format&fit=crop&w=900&q=85'
+        id: 'jetski-safari',
+        title: 'Jet Ski Atoll Sprint',
+        detail: '45-minute guided personal watercraft run across open lagoon swells.',
+        price: 165,
+        img: 'https://images.unsplash.com/photo-1530870110042-98b2cb110834?auto=format&fit=crop&w=1000&q=85'
       },
       {
-        id: 'jet-ski-run',
-        name: 'Lagoon Jet Ski Sprint',
-        badge: 'Water Sports',
-        price: 145,
-        img: 'https://images.unsplash.com/photo-1530870110042-98b2cb110834?auto=format&fit=crop&w=900&q=85'
+        id: 'island-cove',
+        title: 'Tropical Island Cove Escape',
+        detail: 'Private transfer to a palm-lined beach with snorkeling gear & shade.',
+        price: 280,
+        img: 'https://images.unsplash.com/photo-1573843981883-06b0d12ffa22?auto=format&fit=crop&w=1000&q=85'
       },
       {
-        id: 'coral-snorkel',
-        name: 'Reef & Turtle Snorkel',
-        badge: 'Ocean Safari',
-        price: 195,
-        img: 'https://images.unsplash.com/photo-1583212292454-1fe6229603b7?auto=format&fit=crop&w=900&q=85'
+        id: 'sandbank-charter',
+        title: 'Secluded Sandbank Charter',
+        detail: 'Exclusive sandbar experience with chilled refreshments and captain.',
+        price: 390,
+        img: 'https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?auto=format&fit=crop&w=1000&q=85'
       },
       {
-        id: 'sunset-shore',
-        name: 'Sunset Beach & Paddle',
-        badge: 'Golden Hour',
-        price: 230,
-        img: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=900&q=85'
+        id: 'sunset-cruise',
+        title: 'Golden Horizon Sea Charter',
+        detail: 'Evening coastal cruise along the reef edge as the sun sets over the atoll.',
+        price: 310,
+        img: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1000&q=85'
       }
     ];
 
-    const picked = new Map();
-    const mosaicGrid = document.getElementById('mosaicGrid');
-    const bagList = document.getElementById('bagList');
-    const bagSumVal = document.getElementById('bagSumVal');
-    const waTripLink = document.getElementById('waTripLink');
+    const bagMap = new Map();
+    const atelierGrid = document.getElementById('atelierGrid');
+    const bagEntries = document.getElementById('bagEntries');
+    const bagSum = document.getElementById('bagSum');
+    const waBriefBtn = document.getElementById('waBriefBtn');
 
-    function syncBag() {
-      if (picked.size === 0) {
-        bagList.innerHTML = '<div style="color: var(--ink-soft); font-size: 13px;">No activities added yet. Tap "Select Activity" on any card.</div>';
-        bagSumVal.textContent = '$0';
-        waTripLink.href = 'https://wa.me/9607725955?text=' + encodeURIComponent('Assalaamu Alaikum! I would like to book a beach and water sports trip with SOLARIS MARINE.');
+    function refreshBag() {
+      if (bagMap.size === 0) {
+        bagEntries.innerHTML = '<div style="color: var(--ink-muted); font-size: 13px; font-weight: 300;">No sessions selected yet. Tap "Add to Brief" on any experience.</div>';
+        bagSum.textContent = '$0';
+        waBriefBtn.href = 'https://wa.me/9607725955?text=' + encodeURIComponent('Assalaamu Alaikum! I would like to book with SOLARIS MARINE.');
         return;
       }
-      let sum = 0;
+
+      let total = 0;
       const lines = [];
-      bagList.innerHTML = '';
-      picked.forEach((act) => {
-        sum += act.price;
-        lines.push(`- ${act.name} ($${act.price})`);
+      bagEntries.innerHTML = '';
+
+      bagMap.forEach((item) => {
+        total += item.price;
+        lines.push(`- ${item.title} ($${item.price})`);
         const row = document.createElement('div');
-        row.className = 'bag-item';
-        row.innerHTML = `<span>${act.name}</span><strong style="color: var(--coral);">$${act.price}</strong>`;
-        bagList.appendChild(row);
+        row.className = 'bag-entry';
+        row.innerHTML = `<span>${item.title}</span><strong style="color: var(--sand-gold);">$${item.price}</strong>`;
+        bagEntries.appendChild(row);
       });
-      bagSumVal.textContent = `$${sum}`;
-      const text = `Assalaamu Alaikum! I would like to book with SOLARIS MARINE:\n${lines.join('\n')}\nTotal Estimate: $${sum}`;
-      waTripLink.href = `https://wa.me/9607725955?text=${encodeURIComponent(text)}`;
+
+      bagSum.textContent = `$${total}`;
+      const message = `Assalaamu Alaikum! I would like to book with SOLARIS MARINE:\n${lines.join('\n')}\nEstimated Total: $${total}`;
+      waBriefBtn.href = `https://wa.me/9607725955?text=${encodeURIComponent(message)}`;
     }
 
-    activities.forEach((act) => {
+    catalog.forEach((item) => {
       const card = document.createElement('article');
-      card.className = 'island-tile';
+      card.className = 'lux-card';
       card.innerHTML = `
-        <div class="tile-photo-wrap">
-          <img src="${act.img}" alt="${act.name}" />
-          <span class="tile-pill">${act.badge}</span>
+        <div class="lux-card-media">
+          <img src="${item.img}" alt="${item.title}" />
         </div>
-        <div class="tile-body">
-          <div class="tile-top">
-            <h3 style="font-size: 16px; font-weight: 600; color: var(--palm);">${act.name}</h3>
-            <span class="tile-price">$${act.price}</span>
+        <div class="lux-card-body">
+          <div class="lux-card-head">
+            <div>
+              <h3 class="serif" style="font-size: 23px; font-weight: 500; color: var(--ivory);">${item.title}</h3>
+              <p class="lux-card-sub">${item.detail}</p>
+            </div>
+            <span class="lux-price">$${item.price}</span>
           </div>
-          <button class="tile-btn" type="button">Select Activity</button>
+          <button class="lux-select-btn" type="button">Add to Brief</button>
         </div>
       `;
-      const btn = card.querySelector('.tile-btn');
+
+      const btn = card.querySelector('.lux-select-btn');
       btn.addEventListener('click', () => {
-        if (picked.has(act.id)) {
-          picked.delete(act.id);
-          btn.textContent = 'Select Activity';
-          btn.classList.remove('picked');
+        if (bagMap.has(item.id)) {
+          bagMap.delete(item.id);
+          btn.textContent = 'Add to Brief';
+          btn.classList.remove('is-picked');
         } else {
-          picked.set(act.id, act);
-          btn.textContent = 'Selected ✓';
-          btn.classList.add('picked');
+          bagMap.set(item.id, item);
+          btn.textContent = 'Added to Brief ✓';
+          btn.classList.add('is-picked');
         }
-        syncBag();
+        refreshBag();
       });
-      mosaicGrid.appendChild(card);
+
+      atelierGrid.appendChild(card);
     });
 
-    // 4. Touchable Magnifying Coral & Shoreline Lens
-    const lensBox = document.getElementById('lensBox');
-    function updateLoupe(clientX, clientY) {
-      const r = lensBox.getBoundingClientRect();
+    // Touchable Surface Lens
+    const lensFrame = document.getElementById('lensFrame');
+    function updateLens(clientX, clientY) {
+      const r = lensFrame.getBoundingClientRect();
       const x = Math.min(Math.max(clientX - r.left, 0), r.width);
       const y = Math.min(Math.max(clientY - r.top, 0), r.height);
-      lensBox.style.setProperty('--lx', `${x}px`);
-      lensBox.style.setProperty('--ly', `${y}px`);
+      lensFrame.style.setProperty('--lx', `${x}px`);
+      lensFrame.style.setProperty('--ly', `${y}px`);
     }
-    lensBox.addEventListener('pointermove', (e) => updateLoupe(e.clientX, e.clientY));
-    lensBox.addEventListener('pointerdown', (e) => updateLoupe(e.clientX, e.clientY));
+    lensFrame.addEventListener('pointermove', (e) => updateLens(e.clientX, e.clientY));
+    lensFrame.addEventListener('pointerdown', (e) => updateLens(e.clientX, e.clientY));
   </script>
 </body>
 </html>
