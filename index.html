@@ -3,30 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SOLARIS MARINE — Ocean &amp; Beach Expeditions | Maldives</title>
+  <title>SOLARIS MARINE — Sunlit Island, Lagoon &amp; Water Sports | Maldives</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #041c24;
-      --beach-sand: #f4ead5;
-      --lagoon-deep: #062b38;
-      --lagoon-mid: #0c5c75;
-      --aqua: #2ce6d8;
-      --sun-gold: #ffbe4f;
-      --foam: rgba(255, 255, 255, 0.92);
-      --muted: #cde6ec;
-      --glass: rgba(5, 34, 45, 0.62);
-      --border: rgba(255, 255, 255, 0.2);
+      --sand: #fbf5e8;
+      --sand-warm: #efe2c6;
+      --palm: #0c3b36;
+      --lagoon: #09748b;
+      --turquoise: #18c7c2;
+      --coral: #e86f52;
+      --gold: #dfa024;
+      --ink: #0b2629;
+      --ink-soft: #3f5d61;
       --scroll-p: 0;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
+
     body {
-      background: linear-gradient(180deg, #073b4c 0%, #052532 45%, #041720 100%);
-      color: var(--foam);
+      background: var(--sand);
+      color: var(--ink);
       font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: hidden;
       line-height: 1.55;
@@ -34,227 +34,436 @@
 
     .serif { font-family: 'Cormorant Garamond', serif; }
 
-    /* Top Tide Progress Bar */
-    .scroll-track {
+    /* Sun-Ray Progress Ribbon */
+    .tide-bar {
       position: fixed;
       top: 0; left: 0; right: 0;
       height: 4px;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(11, 38, 41, 0.08);
     }
-    .scroll-fill {
+    .tide-bar-fill {
       height: 100%;
       width: calc(var(--scroll-p) * 100%);
-      background: linear-gradient(90deg, var(--sun-gold), var(--aqua), #ffffff);
-      box-shadow: 0 0 14px rgba(44, 230, 216, 0.7);
-      transition: width 0.08s linear;
+      background: linear-gradient(90deg, var(--coral), var(--gold), var(--turquoise), var(--lagoon));
+      transition: width 0.07s linear;
     }
 
-    /* Navigation */
+    /* Tropical Editorial Top Bar */
     header {
       position: fixed;
-      top: 0; left: 0; right: 0;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1160px, 94vw);
       z-index: 80;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 16px 28px;
-      background: rgba(4, 28, 36, 0.72);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: rgba(251, 245, 232, 0.84);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(11, 38, 41, 0.12);
+      box-shadow: 0 12px 32px rgba(11, 38, 41, 0.08);
     }
     .brand {
-      letter-spacing: 0.25em;
-      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
       font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--sun-gold);
+      color: var(--palm);
     }
-    .nav-links { display: flex; gap: 22px; font-size: 13px; color: var(--muted); }
+    .brand-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffe08a, var(--coral));
+    }
+    .nav-links { display: flex; gap: 22px; font-size: 13px; font-weight: 500; color: var(--ink-soft); }
     .nav-links a { color: inherit; text-decoration: none; transition: color 0.2s; }
-    .nav-links a:hover { color: var(--aqua); }
+    .nav-links a:hover { color: var(--lagoon); }
     .wa-pill {
-      background: linear-gradient(135deg, var(--sun-gold), #ffd478);
-      color: #05222d;
-      font-weight: 700;
+      background: var(--palm);
+      color: var(--sand);
+      font-weight: 600;
       font-size: 12px;
       padding: 10px 18px;
       border-radius: 999px;
       text-decoration: none;
-      box-shadow: 0 6px 20px rgba(255, 190, 79, 0.28);
+      transition: transform 0.2s, background 0.2s;
     }
+    .wa-pill:hover { background: var(--lagoon); transform: translateY(-1px); }
 
-    /* 1. LIVE 3D OCEAN & SUNLIGHT HERO */
-    .hero-3d {
+    /* 1. 3D SUNLIT LAGOON & WATER-CAUSTICS HERO */
+    .island-hero {
       position: relative;
       min-height: 100vh;
       display: grid;
-      place-items: center;
-      padding: 104px 24px 124px;
-      overflow: hidden;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 32px;
+      padding: 108px 6vw 116px;
       background:
-        radial-gradient(circle at 72% 22%, rgba(255, 190, 79, 0.34), transparent 36%),
-        radial-gradient(circle at 25% 30%, rgba(44, 230, 216, 0.28), transparent 48%),
-        linear-gradient(180deg, #0b5a73 0%, #07384a 55%, #031d27 100%);
+        radial-gradient(circle at 82% 18%, rgba(255, 212, 102, 0.55), transparent 36%),
+        radial-gradient(circle at 18% 85%, rgba(24, 199, 194, 0.25), transparent 45%),
+        linear-gradient(155deg, #fffaf0 0%, #f4ead4 52%, #dff4f2 100%);
+      overflow: hidden;
     }
-    #oceanCanvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-      touch-action: none;
-    }
-    .hero-overlay {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-      max-width: 820px;
-      pointer-events: none;
-    }
-    .eyebrow {
-      font-size: 11px;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: var(--sun-gold);
-      margin-bottom: 14px;
-      font-weight: 600;
-    }
-    h1.hero-title {
-      font-size: clamp(3.2rem, 8.2vw, 6.6rem);
-      line-height: 0.96;
-      font-weight: 500;
-      margin-bottom: 18px;
-      text-shadow: 0 10px 34px rgba(0, 0, 0, 0.35);
-    }
-    h1.hero-title em {
-      font-style: italic;
-      color: var(--aqua);
-    }
-    .hero-sub {
-      color: var(--muted);
-      font-size: clamp(1rem, 1.8vw, 1.18rem);
-      max-width: 580px;
-      margin: 0 auto 28px;
-    }
-    .hero-cta-row {
+    .hero-copy { position: relative; z-index: 3; }
+    .island-tag {
       display: inline-flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      justify-content: center;
-      pointer-events: auto;
-    }
-    .btn-aqua {
-      background: linear-gradient(135deg, var(--aqua), #8cf7ee);
-      color: #04212b;
-      padding: 13px 24px;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
       border-radius: 999px;
+      background: rgba(12, 59, 54, 0.08);
+      border: 1px solid rgba(12, 59, 54, 0.16);
+      color: var(--palm);
+      font-size: 11px;
       font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    h1.hero-display {
+      font-size: clamp(3.3rem, 6.8vw, 5.9rem);
+      line-height: 0.96;
+      font-weight: 600;
+      color: var(--palm);
+      margin-bottom: 20px;
+    }
+    h1.hero-display span {
+      font-style: italic;
+      color: var(--lagoon);
+      display: block;
+    }
+    .hero-desc {
+      color: var(--ink-soft);
+      font-size: 16px;
+      max-width: 490px;
+      margin-bottom: 28px;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-coral {
+      background: linear-gradient(135deg, var(--coral), #f38d58);
+      color: #fff;
+      padding: 14px 24px;
+      border-radius: 999px;
+      font-weight: 600;
       font-size: 13px;
       text-decoration: none;
       border: none;
       cursor: pointer;
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
-      box-shadow: 0 8px 24px rgba(44, 230, 216, 0.28);
+      box-shadow: 0 12px 24px rgba(232, 111, 82, 0.26);
+      transition: transform 0.22s ease;
     }
-    .btn-aqua:hover { transform: translateY(-2px); }
-    .btn-beach {
-      background: rgba(244, 234, 213, 0.14);
-      color: var(--beach-sand);
-      padding: 13px 24px;
+    .btn-coral:hover { transform: translateY(-2px); }
+    .btn-outline-palm {
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--palm);
+      padding: 14px 22px;
       border-radius: 999px;
+      font-weight: 600;
       font-size: 13px;
-      font-weight: 500;
       text-decoration: none;
-      border: 1px solid rgba(244, 234, 213, 0.38);
-      backdrop-filter: blur(10px);
+      border: 1px solid rgba(12, 59, 54, 0.22);
       cursor: pointer;
       transition: transform 0.22s ease, background 0.22s ease;
     }
-    .btn-beach:hover { transform: translateY(-2px); background: rgba(244, 234, 213, 0.22); }
+    .btn-outline-palm:hover { background: #fff; transform: translateY(-2px); }
 
-    /* 2. TRANSITION AS SCROLL (Reordered Split: Chapters Left, Coastal Gallery Right) */
-    .scroll-stage-wrap {
+    /* 3D Lagoon Window Frame */
+    .lagoon-3d-frame {
       position: relative;
-      height: 250vh;
+      z-index: 2;
+      height: min(64vh, 540px);
+      border-radius: 36px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 28px 70px rgba(9, 116, 139, 0.24);
+      background: linear-gradient(180deg, #5ce6e6 0%, #1198b0 48%, #07495c 100%);
     }
-    .scroll-sticky {
+    #lagoonCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+    .frame-pill {
+      position: absolute;
+      bottom: 18px;
+      left: 18px;
+      z-index: 4;
+      background: rgba(251, 245, 232, 0.9);
+      color: var(--palm);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      pointer-events: none;
+    }
+
+    /* 2. HORIZONTAL DRIFT AS SCROLL STAGE */
+    .drift-section {
+      position: relative;
+      height: 260vh;
+      background: linear-gradient(180deg, #dff4f2 0%, #cdece9 100%);
+    }
+    .drift-sticky {
       position: sticky;
       top: 0;
       height: 100vh;
-      display: grid;
-      grid-template-columns: 0.85fr 1.15fr;
-      gap: 36px;
-      align-items: center;
-      padding: 86px 6vw 98px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 88px 0 96px;
       overflow: hidden;
     }
-    .scene-visual {
+    .drift-header {
+      padding: 0 6vw 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .drift-track {
+      display: flex;
+      gap: 28px;
+      padding: 0 6vw;
+      will-change: transform;
+      transform: translateX(calc(var(--drift-x, 0) * -1px));
+    }
+    .drift-card {
+      flex: 0 0 min(78vw, 660px);
+      height: min(56vh, 450px);
+      border-radius: 32px;
+      overflow: hidden;
       position: relative;
-      height: min(68vh, 560px);
-      border-radius: 30px;
-      overflow: hidden;
-      border: 1px solid rgba(244, 234, 213, 0.28);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 22px 50px rgba(11, 38, 41, 0.14);
     }
-    .scene-layer {
+    .drift-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.7s ease;
+    }
+    .drift-card:hover img { transform: scale(1.05); }
+    .drift-caption {
       position: absolute;
-      inset: 0;
-      background-size: cover;
-      background-position: center;
-      transition: opacity 0.6s ease, transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
-      opacity: 0;
-      transform: scale(1.12) translateY(14px);
+      inset: auto 0 0 0;
+      padding: 26px 28px;
+      background: linear-gradient(180deg, transparent 0%, rgba(6, 36, 42, 0.88) 100%);
+      color: #fff;
     }
-    .scene-layer.active {
-      opacity: 1;
-      transform: scale(1) translateY(0);
-    }
-    .scene-scrim {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(4, 28, 36, 0.08) 0%, rgba(4, 28, 36, 0.72) 100%);
-    }
-    .chapter-badge {
-      display: inline-block;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(44, 230, 216, 0.14);
-      border: 1px solid rgba(44, 230, 216, 0.35);
-      font-size: 11px;
-      letter-spacing: 0.2em;
-      color: var(--aqua);
-      text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-    .chapter-title {
-      font-size: clamp(2.3rem, 4.3vw, 3.8rem);
-      line-height: 1.04;
-      margin-bottom: 14px;
-    }
-    .chapter-desc {
-      color: var(--muted);
-      margin-bottom: 24px;
-      font-size: 15px;
-    }
-    .chapter-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
-    }
-    .stat-box {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 16px;
-      padding: 12px 14px;
-    }
-    .stat-val { font-size: 24px; font-weight: 700; color: var(--sun-gold); }
-    .stat-lbl { font-size: 11px; color: var(--muted); }
+    .drift-caption h3 { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 500; margin-bottom: 4px; }
+    .drift-caption p { font-size: 13px; color: #d8f3f1; max-width: 480px; }
 
-    /* Bottom Floating Dock */
-    .bottom-dock {
+    /* 3. SPATIAL BROWSING (Tactile Mosaic Grid + Live Trip Cart) */
+    .spatial-beach {
+      padding: 104px 6vw;
+      background: var(--sand);
+    }
+    .head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 38px;
+    }
+    .spatial-layout {
+      display: grid;
+      grid-template-columns: 1.5fr 0.85fr;
+      gap: 30px;
+      align-items: start;
+    }
+    .mosaic-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .island-tile {
+      background: #fffdf8;
+      border: 1px solid rgba(12, 59, 54, 0.13);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(11, 38, 41, 0.06);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .island-tile:hover {
+      transform: translateY(-7px) rotate(-0.4deg);
+      box-shadow: 0 22px 42px rgba(9, 116, 139, 0.16);
+    }
+    .tile-photo-wrap {
+      height: 196px;
+      overflow: hidden;
+      position: relative;
+    }
+    .tile-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.65s ease;
+    }
+    .island-tile:hover .tile-photo-wrap img { transform: scale(1.08); }
+    .tile-pill {
+      position: absolute;
+      top: 12px; left: 12px;
+      background: rgba(251, 245, 232, 0.92);
+      color: var(--palm);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    .tile-body {
+      padding: 18px 20px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .tile-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .tile-price { font-weight: 700; color: var(--coral); font-size: 16px; }
+    .tile-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--palm);
+      background: transparent;
+      color: var(--palm);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tile-btn:hover { background: rgba(12, 59, 54, 0.06); }
+    .tile-btn.picked {
+      background: var(--lagoon);
+      border-color: var(--lagoon);
+      color: #fff;
+    }
+
+    .beach-bag {
+      background: #fffdf8;
+      border: 1.5px solid rgba(12, 59, 54, 0.16);
+      border-radius: 28px;
+      padding: 26px;
+      position: sticky;
+      top: 90px;
+      box-shadow: 0 18px 40px rgba(11, 38, 41, 0.08);
+    }
+    .bag-list {
+      margin: 16px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+    .bag-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 13px;
+      border-radius: 14px;
+      background: var(--sand);
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .bag-sum {
+      display: flex;
+      justify-content: space-between;
+      font-size: 19px;
+      font-weight: 700;
+      padding-top: 14px;
+      border-top: 1px solid rgba(11, 38, 41, 0.12);
+      margin-bottom: 16px;
+    }
+
+    /* 4. TOUCHABLE CORAL & SANDBANK MAGNIFYING LENS */
+    .touch-lagoon {
+      padding: 96px 6vw 132px;
+      background: linear-gradient(180deg, var(--sand) 0%, #e7f6f4 100%);
+    }
+    .lens-canvas-box {
+      position: relative;
+      height: min(68vh, 540px);
+      border-radius: 34px;
+      overflow: hidden;
+      border: 3px solid #fff;
+      box-shadow: 0 24px 60px rgba(9, 116, 139, 0.18);
+      cursor: none;
+      touch-action: none;
+      user-select: none;
+    }
+    .base-shore, .zoom-shore {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .zoom-shore {
+      clip-path: circle(132px at var(--lx, 52%) var(--ly, 48%));
+      transform-origin: var(--lx, 52%) var(--ly, 48%);
+      transform: scale(1.22);
+      filter: saturate(1.28) contrast(1.08);
+    }
+    .loupe-ring {
+      position: absolute;
+      width: 264px;
+      height: 264px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 2px var(--gold), 0 14px 34px rgba(0, 0, 0, 0.25);
+      transform: translate(calc(var(--lx, 52%) - 132px), calc(var(--ly, 48%) - 132px));
+      pointer-events: none;
+      z-index: 4;
+    }
+    .loupe-pill {
+      position: absolute;
+      bottom: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--palm);
+      color: var(--sand);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .shore-offer-card {
+      position: absolute;
+      left: 22px;
+      bottom: 22px;
+      z-index: 5;
+      background: rgba(251, 245, 232, 0.94);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(12, 59, 54, 0.16);
+      border-radius: 24px;
+      padding: 18px 22px;
+      max-width: 295px;
+      box-shadow: 0 14px 32px rgba(11, 38, 41, 0.14);
+    }
+
+    /* Floating Island Dock */
+    .island-dock {
       position: fixed;
       bottom: 18px;
       left: 50%;
@@ -264,388 +473,195 @@
       gap: 6px;
       padding: 6px;
       border-radius: 999px;
-      background: rgba(4, 26, 35, 0.88);
-      border: 1px solid rgba(244, 234, 213, 0.25);
-      backdrop-filter: blur(18px);
+      background: rgba(12, 59, 54, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(16px);
       max-width: 94vw;
       overflow-x: auto;
     }
-    .dock-btn {
+    .dock-item {
       background: transparent;
-      color: var(--muted);
+      color: #d8f1ee;
       border: none;
       padding: 8px 14px;
       border-radius: 999px;
       font-size: 12px;
+      font-weight: 500;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.2s ease;
+      transition: all 0.2s;
     }
-    .dock-btn.active {
-      background: var(--sun-gold);
-      color: #05222d;
+    .dock-item.active {
+      background: var(--gold);
+      color: var(--ink);
       font-weight: 700;
     }
 
-    /* 3. SPATIAL BROWSING + ITINERARY BAG */
-    .spatial-section {
-      padding: 96px 6vw;
-      border-top: 1px solid var(--border);
-      background: linear-gradient(180deg, rgba(244, 234, 213, 0.03), rgba(44, 230, 216, 0.04));
-    }
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 36px;
-    }
-    .spatial-grid {
-      display: grid;
-      grid-template-columns: 1.45fr 0.85fr;
-      gap: 28px;
-      align-items: start;
-    }
-    .spatial-rail {
-      display: flex;
-      gap: 20px;
-      overflow-x: auto;
-      padding-bottom: 16px;
-      scroll-snap-type: x mandatory;
-    }
-    .trip-card {
-      min-width: 285px;
-      scroll-snap-align: start;
-      background: var(--glass);
-      border: 1px solid rgba(244, 234, 213, 0.22);
-      border-radius: 26px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      backdrop-filter: blur(14px);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
-    }
-    .trip-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--aqua);
-    }
-    .trip-img-wrap {
-      height: 205px;
-      overflow: hidden;
-      position: relative;
-    }
-    .trip-img {
-      width: 100%;
-      height: 100%;
-      background-size: cover;
-      background-position: center;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .trip-card:hover .trip-img {
-      transform: scale(1.08);
-    }
-    .trip-tag {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: rgba(4, 28, 36, 0.78);
-      color: var(--beach-sand);
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.18);
-    }
-    .trip-body {
-      padding: 18px 20px 20px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-    .trip-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-    .trip-price { color: var(--sun-gold); font-weight: 700; font-size: 16px; }
-    .add-btn {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 14px;
-      border: 1px solid rgba(44, 230, 216, 0.35);
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--foam);
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-      transition: all 0.22s ease;
-    }
-    .add-btn:hover { background: rgba(44, 230, 216, 0.2); }
-    .add-btn.selected {
-      background: var(--aqua);
-      color: #04212b;
-      border-color: var(--aqua);
-      font-weight: 700;
-    }
-
-    .charter-bag {
-      background: rgba(5, 35, 46, 0.82);
-      border: 1px solid rgba(244, 234, 213, 0.26);
-      border-radius: 26px;
-      padding: 24px;
-      position: sticky;
-      top: 88px;
-      backdrop-filter: blur(16px);
-    }
-    .bag-items {
-      margin: 16px 0;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-height: 240px;
-      overflow-y: auto;
-    }
-    .bag-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      padding: 10px 12px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.06);
-    }
-    .bag-total {
-      display: flex;
-      justify-content: space-between;
-      font-size: 18px;
-      font-weight: 700;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      margin-bottom: 16px;
-    }
-
-    /* 4. TOUCHABLE BEACH & LAGOON SURFACE LENS */
-    .touch-section {
-      padding: 96px 6vw 132px;
-      border-top: 1px solid var(--border);
-    }
-    .touch-stage {
-      position: relative;
-      height: min(68vh, 550px);
-      border-radius: 30px;
-      overflow: hidden;
-      border: 1px solid rgba(244, 234, 213, 0.3);
-      cursor: crosshair;
-      touch-action: none;
-      user-select: none;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
-    }
-    .surface-base, .surface-lens {
-      position: absolute;
-      inset: 0;
-      background-size: cover;
-      background-position: center;
-    }
-    .surface-lens {
-      clip-path: circle(126px at var(--lx, 50%) var(--ly, 48%));
-      filter: contrast(1.16) saturate(1.35) brightness(1.1);
-    }
-    .lens-ring {
-      position: absolute;
-      width: 252px;
-      height: 252px;
-      border-radius: 50%;
-      border: 2px solid var(--aqua);
-      box-shadow: 0 0 0 9999px rgba(4, 24, 32, 0.25), 0 0 28px rgba(44, 230, 216, 0.45);
-      transform: translate(calc(var(--lx, 50%) - 126px), calc(var(--ly, 48%) - 126px));
-      pointer-events: none;
-      z-index: 3;
-      animation: lensPulse 2.8s ease-in-out infinite;
-    }
-    @keyframes lensPulse {
-      0%, 100% { border-color: var(--aqua); }
-      50% { border-color: var(--sun-gold); }
-    }
-    .lens-tag {
-      position: absolute;
-      bottom: -30px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(4, 24, 32, 0.92);
-      color: var(--beach-sand);
-      font-size: 11px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      white-space: nowrap;
-      border: 1px solid rgba(244, 234, 213, 0.3);
-    }
-    .floating-rate-card {
-      position: absolute;
-      right: 22px;
-      bottom: 22px;
-      z-index: 5;
-      background: rgba(4, 24, 32, 0.88);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(244, 234, 213, 0.28);
-      border-radius: 22px;
-      padding: 18px 22px;
-      max-width: 280px;
-    }
-
-    @media (max-width: 860px) {
+    @media (max-width: 920px) {
       .nav-links { display: none; }
-      .scroll-sticky { grid-template-columns: 1fr; padding-top: 78px; }
-      .scene-visual { height: 34vh; }
-      .spatial-grid { grid-template-columns: 1fr; }
-      .charter-bag { position: static; }
-      .floating-rate-card { left: 16px; right: 16px; bottom: 16px; max-width: none; }
+      .island-hero { grid-template-columns: 1fr; padding-top: 96px; }
+      .lagoon-3d-frame { height: 42vh; }
+      .spatial-layout { grid-template-columns: 1fr; }
+      .mosaic-grid { grid-template-columns: 1fr; }
+      .beach-bag { position: static; }
+      .shore-offer-card { left: 14px; right: 14px; bottom: 14px; max-width: none; }
     }
   </style>
 </head>
 <body>
-  <div class="scroll-track"><div class="scroll-fill"></div></div>
+  <div class="tide-bar"><div class="tide-bar-fill"></div></div>
 
   <header>
-    <div class="brand">SOLARIS MARINE</div>
+    <div class="brand"><span class="brand-dot"></span>SOLARIS MARINE</div>
     <nav class="nav-links">
-      <a href="#hero">Ocean 3D</a>
-      <a href="#scroll-chapter">Tide Chapters</a>
-      <a href="#spatial-trips">Beach &amp; Water Sports</a>
-      <a href="#touch-surface">Lagoon Lens</a>
+      <a href="#hero">Lagoon 3D</a>
+      <a href="#drift-stage">Tide Drift</a>
+      <a href="#spatial-beach">Experiences</a>
+      <a href="#touch-lagoon">Coral Lens</a>
     </nav>
-    <a class="wa-pill" href="https://wa.me/9607725955?text=Assalaamu%20Alaikum!%20I%20would%20like%20to%20book%20an%20ocean%20or%20beach%20excursion%20with%20SOLARIS%20MARINE." target="_blank">Book on WhatsApp</a>
+    <a class="wa-pill" href="https://wa.me/9607725955?text=Assalaamu%20Alaikum!%20I%20would%20like%20to%20book%20a%20beach%20or%20water%20sports%20trip%20with%20SOLARIS%20MARINE." target="_blank">WhatsApp Booking</a>
   </header>
 
-  <!-- 1. LIVE 3D OCEAN & SUNLIGHT HERO -->
-  <section id="hero" class="hero-3d">
-    <canvas id="oceanCanvas"></canvas>
-    <div class="hero-overlay">
-      <div class="eyebrow">Turquoise Lagoons • White Sandbanks • Water Sports</div>
-      <h1 class="hero-title serif">Sun, Sand &amp; <em>Open Sea.</em></h1>
-      <p class="hero-sub">Guided reef &amp; manta expeditions, jet ski &amp; hydrofoil runs, and private sandbank beach days booked directly via WhatsApp.</p>
-      <div class="hero-cta-row">
-        <a class="btn-aqua" href="#spatial-trips">Explore Beach &amp; Water Sports</a>
-        <a class="btn-beach" href="#touch-surface">Drag Lagoon Lens</a>
+  <!-- 1. 3D SUNLIT LAGOON & WATER CAUSTICS HERO -->
+  <section id="hero" class="island-hero">
+    <div class="hero-copy">
+      <div class="island-tag">Maldives Atolls • Beach &amp; Sea Club</div>
+      <h1 class="hero-display serif">Barefoot Days, <span>Turquoise Tides.</span></h1>
+      <p class="hero-desc">Sunlit sandbank escapes, guided reef snorkeling, jet ski &amp; foil runs, and palm-fringed beach charters with direct WhatsApp reservations.</p>
+      <div class="hero-actions">
+        <a class="btn-coral" href="#spatial-beach">Plan Beach &amp; Sea Trip</a>
+        <a class="btn-outline-palm" href="#touch-lagoon">Zoom Coral Lens</a>
       </div>
+    </div>
+
+    <div class="lagoon-3d-frame">
+      <canvas id="lagoonCanvas"></canvas>
+      <div class="frame-pill">Move pointer or touch to steer sun &amp; swells</div>
     </div>
   </section>
 
-  <!-- 2. TRANSITION AS SCROLL -->
-  <section id="scroll-chapter" class="scroll-stage-wrap">
-    <div class="scroll-sticky">
-      <div class="scene-meta">
-        <div class="chapter-badge" id="chapNum">Tide 01 / Transition as Scroll</div>
-        <h2 class="chapter-title serif" id="chapTitle">Powder Sand &amp; Shallows</h2>
-        <p class="chapter-desc" id="chapDesc">Scroll down as the day moves from sun-drenched white sandbanks and clear turquoise shallows to reef snorkeling and golden-hour sea sports.</p>
-        <div class="chapter-stats">
-          <div class="stat-box">
-            <div class="stat-val" id="chapMetric1">30m</div>
-            <div class="stat-lbl">Lagoon Clarity</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-val" id="chapMetric2">4K</div>
-            <div class="stat-lbl">Action Shots</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-val" id="chapMetric3">0%</div>
-            <div class="stat-lbl">Agency Fee</div>
-          </div>
+  <!-- 2. HORIZONTAL DRIFT AS SCROLL -->
+  <section id="drift-stage" class="drift-section">
+    <div class="drift-sticky">
+      <div class="drift-header">
+        <div>
+          <div class="island-tag" style="margin-bottom:8px;">Transition as Scroll</div>
+          <h2 class="serif" style="font-size: clamp(2.2rem, 4.2vw, 3.4rem); color: var(--palm); font-weight:600;">Drift Across the Atoll</h2>
         </div>
+        <p style="color: var(--ink-soft); max-width: 390px; font-size: 14px;">Scroll vertically to drift horizontally through white-sand coves, palm beaches, coral reefs, and sunset sea runs.</p>
       </div>
 
-      <div class="scene-visual">
-        <div class="scene-layer active" data-idx="0" style="background-image:url('https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1500&q=85')"></div>
-        <div class="scene-layer" data-idx="1" style="background-image:url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1500&q=85')"></div>
-        <div class="scene-layer" data-idx="2" style="background-image:url('https://images.unsplash.com/photo-1530870110042-98b2cb110834?auto=format&fit=crop&w=1500&q=85')"></div>
-        <div class="scene-scrim"></div>
+      <div class="drift-track" id="driftTrack">
+        <article class="drift-card">
+          <img src="https://images.unsplash.com/photo-1573843981883-06b0d12ffa22?auto=format&fit=crop&w=1400&q=85" alt="Tropical Maldives palm beach and crystal water" />
+          <div class="drift-caption">
+            <h3 class="serif">01 • Palm Cove &amp; White Sand</h3>
+            <p>Soft coral sand, leaning palms, and shallow glass-clear water steps from the shore.</p>
+          </div>
+        </article>
+        <article class="drift-card">
+          <img src="https://images.unsplash.com/photo-1583212292454-1fe6229603b7?auto=format&fit=crop&w=1400&q=85" alt="Vibrant underwater coral reef and tropical marine life" />
+          <div class="drift-caption">
+            <h3 class="serif">02 • Living Coral Gardens</h3>
+            <p>Guided drift snorkeling over colorful reef shelves, sea turtles, and manta rays.</p>
+          </div>
+        </article>
+        <article class="drift-card">
+          <img src="https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?auto=format&amp;fit=crop&w=1400&q=85" alt="Aerial view of turquoise island sandbar in the ocean" />
+          <div class="drift-caption">
+            <h3 class="serif">03 • Private Sandbank Escape</h3>
+            <p>Your own secluded sandbar surrounded by electric blue lagoon water and sun loungers.</p>
+          </div>
+        </article>
+        <article class="drift-card">
+          <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1400&q=85" alt="Golden hour tropical beachfront relaxation" />
+          <div class="drift-caption">
+            <h3 class="serif">04 • Golden Hour Shoreline</h3>
+            <p>Warm sunset breezes, water sports wind-down, and effortless WhatsApp trip planning.</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- 3. SPATIAL BROWSING -->
-  <section id="spatial-trips" class="spatial-section">
-    <div class="section-head">
+  <!-- 3. SPATIAL BROWSING (Mosaic Grid + Trip Bag) -->
+  <section id="spatial-beach" class="spatial-beach">
+    <div class="head-row">
       <div>
-        <div class="eyebrow">Spatial Browsing</div>
-        <h2 class="serif" style="font-size: clamp(2.2rem, 4.2vw, 3.3rem); font-weight:500;">Beach Days &amp; Water Sports</h2>
+        <div class="island-tag" style="margin-bottom:8px;">Spatial Browsing</div>
+        <h2 class="serif" style="font-size: clamp(2.2rem, 4.2vw, 3.4rem); color: var(--palm); font-weight:600;">Beach &amp; Water Sports Menu</h2>
       </div>
-      <p style="color:var(--muted); max-width:430px; font-size:14px;">Slide across beach escapes and water sports sessions, add your picks, and send your trip list straight to WhatsApp.</p>
+      <p style="color: var(--ink-soft); max-width: 420px; font-size: 14px;">Pick any beach escape or water sports session to build your custom day plan and book directly on WhatsApp.</p>
     </div>
 
-    <div class="spatial-grid">
-      <div class="spatial-rail" id="spatialRail"></div>
+    <div class="spatial-layout">
+      <div class="mosaic-grid" id="mosaicGrid"></div>
 
-      <aside class="charter-bag">
-        <div class="eyebrow" style="margin-bottom:6px;">Your Sea &amp; Beach Plan</div>
-        <h3 class="serif" style="font-size:27px; font-weight:500;">Selected Sessions</h3>
-        <div class="bag-items" id="bagItems">
-          <div style="color:var(--muted); font-size:13px;">No sessions selected yet. Tap "Add Session" on any card.</div>
+      <aside class="beach-bag">
+        <div class="island-tag" style="margin-bottom:8px;">Direct WhatsApp Plan</div>
+        <h3 class="serif" style="font-size: 28px; color: var(--palm); font-weight:600;">Your Day Pass</h3>
+        <div class="bag-list" id="bagList">
+          <div style="color: var(--ink-soft); font-size: 13px;">No activities added yet. Tap "Select Activity" on any card.</div>
         </div>
-        <div class="bag-total">
-          <span>Trip Estimate</span>
-          <span id="bagTotal" style="color:var(--sun-gold);">$0</span>
+        <div class="bag-sum">
+          <span>Total Estimate</span>
+          <span id="bagSumVal" style="color: var(--coral);">$0</span>
         </div>
-        <a id="waCheckoutBtn" class="btn-aqua" style="display:block; text-align:center;" href="https://wa.me/9607725955?text=Assalaamu%20Alaikum!%20I%20would%20like%20to%20book%20a%20beach%20or%20water%20sports%20session%20with%20SOLARIS%20MARINE." target="_blank">
-          Book via WhatsApp
+        <a id="waTripLink" class="btn-coral" style="display:block; text-align:center;" href="https://wa.me/9607725955?text=Assalaamu%20Alaikum!%20I%20would%20like%20to%20book%20a%20beach%20and%20water%20sports%20trip%20with%20SOLARIS%20MARINE." target="_blank">
+          Send Trip via WhatsApp
         </a>
       </aside>
     </div>
   </section>
 
-  <!-- 4. TOUCHABLE SURFACE -->
-  <section id="touch-surface" class="touch-section">
-    <div class="section-head">
+  <!-- 4. TOUCHABLE SURFACE MAGNIFYING LENS -->
+  <section id="touch-lagoon" class="touch-lagoon">
+    <div class="head-row">
       <div>
-        <div class="eyebrow">Touchable Surface</div>
-        <h2 class="serif" style="font-size: clamp(2.2rem, 4.2vw, 3.3rem); font-weight:500;">Beach &amp; Reef Lens</h2>
+        <div class="island-tag" style="margin-bottom:8px;">Touchable Surface</div>
+        <h2 class="serif" style="font-size: clamp(2.2rem, 4.2vw, 3.4rem); color: var(--palm); font-weight:600;">Inspect the Lagoon &amp; Shore</h2>
       </div>
-      <p style="color:var(--muted); max-width:430px; font-size:14px;">Move or drag across the turquoise water and shoreline to sweep the high-definition surface lens.</p>
+      <p style="color: var(--ink-soft); max-width: 420px; font-size: 14px;">Drag or move across the tropical shore to magnify turquoise waters and white sand in real time.</p>
     </div>
 
-    <div class="touch-stage" id="touchStage" style="--lx: 54%; --ly: 48%;">
-      <div class="surface-base" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=85')"></div>
-      <div class="surface-lens" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=85')"></div>
-      <div class="lens-ring">
-        <span class="lens-tag">Lagoon Surface Lens</span>
+    <div class="lens-canvas-box" id="lensBox" style="--lx: 56%; --ly: 46%;">
+      <img class="base-shore" src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1600&q=85" alt="Sunny beach waves and golden sand" />
+      <img class="zoom-shore" src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1600&q=85" alt="Magnified view of sunny beach waves and golden sand" />
+      <div class="loupe-ring">
+        <span class="loupe-pill">1.22x Tropical Loupe</span>
       </div>
-      <div class="floating-rate-card">
-        <div style="font-size:11px; letter-spacing:0.18em; color:var(--aqua); text-transform:uppercase; font-weight:600;">Private Sandbank &amp; Reef</div>
-        <div class="serif" style="font-size:30px; margin:4px 0; color:var(--sun-gold);">$380 <span style="font-size:14px; color:var(--muted);">/ group</span></div>
-        <div style="font-size:12px; color:var(--muted); margin-bottom:12px;">White-sand picnic, shaded cabana, reef snorkeling &amp; boat transfer.</div>
-        <a class="btn-aqua" style="padding:9px 16px; font-size:12px; display:inline-block;" href="https://wa.me/9607725955?text=Assalaamu%20Alaikum!%20I%20want%20to%20book%20the%20Private%20Sandbank%20%26%20Reef%20escape%20(%24380)." target="_blank">Reserve on WhatsApp</a>
+      <div class="shore-offer-card">
+        <div style="font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--lagoon);">Full Beach &amp; Water Pass</div>
+        <div class="serif" style="font-size: 32px; font-weight: 700; color: var(--palm); line-height: 1.05; margin: 4px 0;">$340 <span style="font-size: 14px; font-weight: 400; color: var(--ink-soft);">/ group</span></div>
+        <p style="font-size: 12px; color: var(--ink-soft); margin-bottom: 12px;">Sandbank picnic, snorkel gear, paddleboards &amp; island boat transfer.</p>
+        <a class="btn-coral" style="padding: 9px 16px; font-size: 12px; display: inline-block;" href="https://wa.me/9607725955?text=Assalaamu%20Alaikum!%20I%20would%20like%20to%20book%20the%20Full%20Beach%20%26%20Water%20Pass%20(%24340)." target="_blank">Book Pass</a>
       </div>
     </div>
   </section>
 
-  <!-- Bottom Floating Switcher -->
-  <div class="bottom-dock" role="navigation" aria-label="Section Switcher">
-    <button class="dock-btn active" data-target="#hero">Ocean 3D</button>
-    <button class="dock-btn" data-target="#scroll-chapter">Tide Chapters</button>
-    <button class="dock-btn" data-target="#spatial-trips">Beach &amp; Sports</button>
-    <button class="dock-btn" data-target="#touch-surface">Lagoon Lens</button>
+  <!-- Floating Section Dock -->
+  <div class="island-dock" role="navigation" aria-label="Section Dock">
+    <button class="dock-item active" data-target="#hero">Lagoon 3D</button>
+    <button class="dock-item" data-target="#drift-stage">Tide Drift</button>
+    <button class="dock-item" data-target="#spatial-beach">Experiences</button>
+    <button class="dock-item" data-target="#touch-lagoon">Coral Lens</button>
   </div>
 
   <script>
-    // 1. Live 3D Ocean Wave Mesh & Sunlit Sea Spray Canvas
-    const canvas = document.getElementById('oceanCanvas');
+    // 1. 3D Sunlit Lagoon Waves, Floating Catamaran Hull & Underwater Caustics
+    const canvas = document.getElementById('lagoonCanvas');
     const ctx = canvas.getContext('2d');
     let pointer = { x: 0, y: 0, tx: 0, ty: 0 };
-    let time = 0;
-    const spray = Array.from({ length: 85 }, (_, i) => ({
-      x: ((i * 97) % 1000) / 1000,
-      y: ((i * 53) % 1000) / 1000,
-      r: 1.4 + (i % 3) * 1.1,
-      drift: 0.0008 + (i % 5) * 0.00035,
-      gold: i % 4 === 0
-    }));
+    let t = 0;
 
-    function resizeCanvas() {
-      canvas.width = canvas.offsetWidth * window.devicePixelRatio;
-      canvas.height = canvas.offsetHeight * window.devicePixelRatio;
-      ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+    function resize() {
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = canvas.offsetWidth * dpr;
+      canvas.height = canvas.offsetHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
+    window.addEventListener('resize', resize);
+    resize();
 
     window.addEventListener('pointermove', (e) => {
       const w = window.innerWidth || 1;
@@ -654,8 +670,8 @@
       pointer.ty = (e.clientY / h - 0.5) * 2;
     });
 
-    function renderOcean3D() {
-      time += 0.018;
+    function drawLagoon3D() {
+      t += 0.02;
       const w = canvas.offsetWidth;
       const h = canvas.offsetHeight;
       pointer.x += (pointer.tx - pointer.x) * 0.06;
@@ -663,187 +679,231 @@
 
       ctx.clearRect(0, 0, w, h);
 
-      // Sunlit Horizon Glow
-      const sunX = w * (0.68 + pointer.x * 0.08);
-      const sunY = h * (0.30 + pointer.y * 0.05);
-      const sunGrad = ctx.createRadialGradient(sunX, sunY, 10, sunX, sunY, Math.max(w, h) * 0.42);
-      sunGrad.addColorStop(0, 'rgba(255, 214, 120, 0.36)');
-      sunGrad.addColorStop(0.45, 'rgba(44, 230, 216, 0.14)');
-      sunGrad.addColorStop(1, 'rgba(4, 28, 36, 0)');
-      ctx.fillStyle = sunGrad;
-      ctx.fillRect(0, 0, w, h);
+      // Sun & Sky Band
+      const sunX = w * (0.72 + pointer.x * 0.12);
+      const sunY = h * (0.24 + pointer.y * 0.08);
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, h * 0.44);
+      skyGrad.addColorStop(0, '#fff7db');
+      skyGrad.addColorStop(1, '#7cebe6');
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, w, h * 0.44);
 
-      // Rolling 3D Perspective Wave Ridges
-      const rows = 14;
-      const cols = 38;
-      for (let r = 0; r < rows; r++) {
-        const depth = r / (rows - 1); // 0 = horizon, 1 = foreground
-        const baseY = h * (0.44 + Math.pow(depth, 1.35) * 0.54) + pointer.y * 18 * depth;
-        const amp = (8 + depth * 28) * (1 + Math.abs(pointer.x) * 0.15);
+      const sunGlow = ctx.createRadialGradient(sunX, sunY, 6, sunX, sunY, 130);
+      sunGlow.addColorStop(0, '#fffdf5');
+      sunGlow.addColorStop(0.28, 'rgba(255, 212, 92, 0.9)');
+      sunGlow.addColorStop(1, 'rgba(255, 212, 92, 0)');
+      ctx.fillStyle = sunGlow;
+      ctx.beginPath();
+      ctx.arc(sunX, sunY, 130, 0, Math.PI * 2);
+      ctx.fill();
 
+      // Lagoon Water Base
+      const waterGrad = ctx.createLinearGradient(0, h * 0.42, 0, h);
+      waterGrad.addColorStop(0, '#22d3cb');
+      waterGrad.addColorStop(0.55, '#0c7c96');
+      waterGrad.addColorStop(1, '#053b4d');
+      ctx.fillStyle = waterGrad;
+      ctx.fillRect(0, h * 0.42, w, h * 0.58);
+
+      // 3D Perspective Wave Swells + Sunlit Foam
+      const lines = 16;
+      for (let i = 0; i < lines; i++) {
+        const p = i / (lines - 1);
+        const yBase = h * (0.43 + Math.pow(p, 1.25) * 0.55) + pointer.y * 14 * p;
+        const amp = 4 + p * 18;
         ctx.beginPath();
-        for (let c = 0; c <= cols; c++) {
-          const u = c / cols;
-          const x = (u - 0.5) * w * (0.85 + depth * 0.45) + w * 0.5 + pointer.x * 32 * depth;
+        for (let x = -20; x <= w + 20; x += 18) {
           const wave =
-            Math.sin(u * 7.5 + time * (1.3 + depth * 0.5) + r * 0.65) * amp +
-            Math.cos(u * 4.0 - time * 0.9 + r * 1.1) * (amp * 0.45);
-          const y = baseY + wave;
-          if (c === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
+            Math.sin(x * 0.014 + t * (1.4 + p * 0.6) + i * 0.7) * amp +
+            Math.cos(x * 0.007 - t + i) * (amp * 0.4);
+          const px = x + pointer.x * 24 * p;
+          const py = yBase + wave;
+          if (x === -20) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
         }
-
-        const alpha = 0.12 + depth * 0.36;
-        ctx.strokeStyle = r % 3 === 0
-          ? `rgba(255, 224, 150, ${alpha * 0.85})`
-          : `rgba(44, 230, 216, ${alpha})`;
-        ctx.lineWidth = 1.1 + depth * 1.8;
+        ctx.strokeStyle = i % 2 === 0
+          ? `rgba(255, 255, 255, ${0.14 + p * 0.42})`
+          : `rgba(255, 224, 140, ${0.12 + p * 0.28})`;
+        ctx.lineWidth = 1 + p * 2.2;
         ctx.stroke();
       }
 
-      // Shimmering Sea Spray & Sun Flecks
-      spray.forEach((p) => {
-        p.x += p.drift + pointer.x * 0.0005;
-        if (p.x > 1.05) p.x = -0.05;
-        if (p.x < -0.05) p.x = 1.05;
-        const py = p.y * h * 0.88 + Math.sin(time * 2 + p.x * 12) * 8;
-        const px = p.x * w;
-        ctx.beginPath();
-        ctx.arc(px, py, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = p.gold ? 'rgba(255, 196, 92, 0.72)' : 'rgba(220, 255, 252, 0.65)';
-        ctx.fill();
-      });
+      // Stylized 3D Floating Catamaran / Sail Silhouette on the Lagoon
+      const boatX = w * (0.52 + pointer.x * 0.14);
+      const boatY = h * 0.46 + Math.sin(t * 1.8) * 6 + pointer.y * 8;
+      const tilt = Math.cos(t * 1.8) * 0.06 + pointer.x * 0.05;
 
-      requestAnimationFrame(renderOcean3D);
+      ctx.save();
+      ctx.translate(boatX, boatY);
+      ctx.rotate(tilt);
+
+      // Triangular Sail
+      ctx.beginPath();
+      ctx.moveTo(0, -68);
+      ctx.lineTo(28, -8);
+      ctx.lineTo(-10, -8);
+      ctx.closePath();
+      ctx.fillStyle = '#fffdf8';
+      ctx.fill();
+
+      // Mast
+      ctx.strokeStyle = '#0c3b36';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(0, -72);
+      ctx.lineTo(0, -2);
+      ctx.stroke();
+
+      // Twin Catamaran Hulls
+      ctx.fillStyle = '#e86f52';
+      ctx.beginPath();
+      ctx.ellipse(-18, 2, 24, 5, 0, 0, Math.PI * 2);
+      ctx.ellipse(18, 5, 26, 5.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+      requestAnimationFrame(drawLagoon3D);
     }
-    renderOcean3D();
+    drawLagoon3D();
 
-    // 2. Scroll Progress & Scroll-Driven Tide Chapters
-    const chapters = [
-      { num: 'Tide 01 / White Sandbanks', title: 'Powder Sand & Shallows', desc: 'Scroll down as the day moves from sun-drenched white sandbanks and clear turquoise shallows to reef snorkeling and golden-hour sea sports.', m1: '30m', m2: '4K', m3: '0%' },
-      { num: 'Tide 02 / Coral Reefs', title: 'Manta & Reef Drift', desc: 'Glide across vibrant coral gardens and outer atoll channels with guided snorkeling, marine spotting, and calm lagoon stops.', m1: '95%', m2: '3 hrs', m3: 'Direct' },
-      { num: 'Tide 03 / Sunset Splash', title: 'Jet Ski & Wake Run', desc: 'Carve across open blue water on personal watercraft and sunset beach cruisers before returning to shore.', m1: '45 min', m2: '2 Pax', m3: 'Instant' }
-    ];
-    const scrollWrap = document.getElementById('scroll-chapter');
-    const layers = document.querySelectorAll('.scene-layer');
-    const dockBtns = document.querySelectorAll('.dock-btn');
+    // 2. Scroll Progress & Horizontal Tide Drift
+    const driftSection = document.getElementById('drift-stage');
+    const driftTrack = document.getElementById('driftTrack');
+    const dockItems = document.querySelectorAll('.dock-item');
 
-    function updateScroll() {
-      const docH = document.documentElement.scrollHeight - window.innerHeight;
-      const p = docH > 0 ? Math.min(Math.max(window.scrollY / docH, 0), 1) : 0;
-      document.documentElement.style.setProperty('--scroll-p', p.toFixed(4));
+    function onScroll() {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollRatio = maxScroll > 0 ? Math.min(Math.max(window.scrollY / maxScroll, 0), 1) : 0;
+      document.documentElement.style.setProperty('--scroll-p', scrollRatio.toFixed(4));
 
-      if (scrollWrap) {
-        const rect = scrollWrap.getBoundingClientRect();
-        const total = rect.height - window.innerHeight;
-        const localP = total > 0 ? Math.min(Math.max(-rect.top / total, 0), 0.999) : 0;
-        const idx = Math.min(chapters.length - 1, Math.floor(localP * chapters.length));
-        const ch = chapters[idx];
-        document.getElementById('chapNum').textContent = ch.num;
-        document.getElementById('chapTitle').textContent = ch.title;
-        document.getElementById('chapDesc').textContent = ch.desc;
-        document.getElementById('chapMetric1').textContent = ch.m1;
-        document.getElementById('chapMetric2').textContent = ch.m2;
-        document.getElementById('chapMetric3').textContent = ch.m3;
-        layers.forEach((el, i) => el.classList.toggle('active', i === idx));
+      if (driftSection && driftTrack) {
+        const rect = driftSection.getBoundingClientRect();
+        const travel = rect.height - window.innerHeight;
+        const localP = travel > 0 ? Math.min(Math.max(-rect.top / travel, 0), 1) : 0;
+        const maxShift = Math.max(0, driftTrack.scrollWidth - window.innerWidth + window.innerWidth * 0.06);
+        driftTrack.style.setProperty('--drift-x', (localP * maxShift).toFixed(1));
       }
 
-      dockBtns.forEach((btn) => {
-        const target = document.querySelector(btn.dataset.target);
-        if (!target) return;
-        const r = target.getBoundingClientRect();
-        const active = r.top <= window.innerHeight * 0.45 && r.bottom >= window.innerHeight * 0.2;
-        btn.classList.toggle('active', active);
+      dockItems.forEach((btn) => {
+        const el = document.querySelector(btn.dataset.target);
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        btn.classList.toggle('active', r.top <= window.innerHeight * 0.45 && r.bottom >= window.innerHeight * 0.2);
       });
     }
-    window.addEventListener('scroll', updateScroll, { passive: true });
-    updateScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
 
-    dockBtns.forEach((btn) => {
+    dockItems.forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelector(btn.dataset.target)?.scrollIntoView({ behavior: 'smooth' });
       });
     });
 
-    // 3. Spatial Browsing & Trip Itinerary Bag
-    const trips = [
-      { id: 'sandbank', name: 'Sandbank Beach Escape', tag: 'Beach & Lagoon', price: 290, img: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=85' },
-      { id: 'jetski', name: 'Turquoise Jet Ski Run', tag: 'Water Sports', price: 150, img: 'https://images.unsplash.com/photo-1530870110042-98b2cb110834?auto=format&fit=crop&w=900&q=85' },
-      { id: 'reef', name: 'Coral & Manta Snorkel', tag: 'Ocean Safari', price: 220, img: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=85' },
-      { id: 'yacht', name: 'Sunset Beach & Yacht', tag: 'Private Charter', price: 490, img: 'https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?auto=format&fit=crop&w=900&q=85' }
+    // 3. Spatial Browsing Mosaic + Live WhatsApp Bag
+    const activities = [
+      {
+        id: 'sandbank-day',
+        name: 'Sandbank & Palm Day',
+        badge: 'Beach Escape',
+        price: 260,
+        img: 'https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?auto=format&fit=crop&w=900&q=85'
+      },
+      {
+        id: 'jet-ski-run',
+        name: 'Lagoon Jet Ski Sprint',
+        badge: 'Water Sports',
+        price: 145,
+        img: 'https://images.unsplash.com/photo-1530870110042-98b2cb110834?auto=format&fit=crop&w=900&q=85'
+      },
+      {
+        id: 'coral-snorkel',
+        name: 'Reef & Turtle Snorkel',
+        badge: 'Ocean Safari',
+        price: 195,
+        img: 'https://images.unsplash.com/photo-1583212292454-1fe6229603b7?auto=format&fit=crop&w=900&q=85'
+      },
+      {
+        id: 'sunset-shore',
+        name: 'Sunset Beach & Paddle',
+        badge: 'Golden Hour',
+        price: 230,
+        img: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=900&q=85'
+      }
     ];
-    const selected = new Map();
-    const rail = document.getElementById('spatialRail');
-    const bagItems = document.getElementById('bagItems');
-    const bagTotal = document.getElementById('bagTotal');
-    const waCheckoutBtn = document.getElementById('waCheckoutBtn');
 
-    function renderBag() {
-      if (selected.size === 0) {
-        bagItems.innerHTML = '<div style="color:var(--muted); font-size:13px;">No sessions selected yet. Tap "Add Session" on any card.</div>';
-        bagTotal.textContent = '$0';
-        waCheckoutBtn.href = 'https://wa.me/9607725955?text=' + encodeURIComponent('Assalaamu Alaikum! I would like to book a beach or water sports session with SOLARIS MARINE.');
+    const picked = new Map();
+    const mosaicGrid = document.getElementById('mosaicGrid');
+    const bagList = document.getElementById('bagList');
+    const bagSumVal = document.getElementById('bagSumVal');
+    const waTripLink = document.getElementById('waTripLink');
+
+    function syncBag() {
+      if (picked.size === 0) {
+        bagList.innerHTML = '<div style="color: var(--ink-soft); font-size: 13px;">No activities added yet. Tap "Select Activity" on any card.</div>';
+        bagSumVal.textContent = '$0';
+        waTripLink.href = 'https://wa.me/9607725955?text=' + encodeURIComponent('Assalaamu Alaikum! I would like to book a beach and water sports trip with SOLARIS MARINE.');
         return;
       }
-      let total = 0;
+      let sum = 0;
       const lines = [];
-      bagItems.innerHTML = '';
-      selected.forEach((item) => {
-        total += item.price;
-        lines.push(`- ${item.name} ($${item.price})`);
+      bagList.innerHTML = '';
+      picked.forEach((act) => {
+        sum += act.price;
+        lines.push(`- ${act.name} ($${act.price})`);
         const row = document.createElement('div');
-        row.className = 'bag-row';
-        row.innerHTML = `<span>${item.name}</span><strong style="color:var(--sun-gold)">$${item.price}</strong>`;
-        bagItems.appendChild(row);
+        row.className = 'bag-item';
+        row.innerHTML = `<span>${act.name}</span><strong style="color: var(--coral);">$${act.price}</strong>`;
+        bagList.appendChild(row);
       });
-      bagTotal.textContent = `$${total}`;
-      const msg = `Assalaamu Alaikum! I would like to book with SOLARIS MARINE:\n${lines.join('\n')}\nEstimate: $${total}`;
-      waCheckoutBtn.href = `https://wa.me/9607725955?text=${encodeURIComponent(msg)}`;
+      bagSumVal.textContent = `$${sum}`;
+      const text = `Assalaamu Alaikum! I would like to book with SOLARIS MARINE:\n${lines.join('\n')}\nTotal Estimate: $${sum}`;
+      waTripLink.href = `https://wa.me/9607725955?text=${encodeURIComponent(text)}`;
     }
 
-    trips.forEach((t) => {
+    activities.forEach((act) => {
       const card = document.createElement('article');
-      card.className = 'trip-card';
+      card.className = 'island-tile';
       card.innerHTML = `
-        <div class="trip-img-wrap">
-          <div class="trip-img" style="background-image:url('${t.img}')"></div>
-          <span class="trip-tag">${t.tag}</span>
+        <div class="tile-photo-wrap">
+          <img src="${act.img}" alt="${act.name}" />
+          <span class="tile-pill">${act.badge}</span>
         </div>
-        <div class="trip-body">
-          <div class="trip-top">
-            <h3 style="font-size:16px; font-weight:600;">${t.name}</h3>
-            <span class="trip-price">$${t.price}</span>
+        <div class="tile-body">
+          <div class="tile-top">
+            <h3 style="font-size: 16px; font-weight: 600; color: var(--palm);">${act.name}</h3>
+            <span class="tile-price">$${act.price}</span>
           </div>
-          <button class="add-btn" type="button">Add Session</button>
+          <button class="tile-btn" type="button">Select Activity</button>
         </div>
       `;
-      const btn = card.querySelector('.add-btn');
+      const btn = card.querySelector('.tile-btn');
       btn.addEventListener('click', () => {
-        if (selected.has(t.id)) {
-          selected.delete(t.id);
-          btn.textContent = 'Add Session';
-          btn.classList.remove('selected');
+        if (picked.has(act.id)) {
+          picked.delete(act.id);
+          btn.textContent = 'Select Activity';
+          btn.classList.remove('picked');
         } else {
-          selected.set(t.id, t);
-          btn.textContent = 'Added ✓';
-          btn.classList.add('selected');
+          picked.set(act.id, act);
+          btn.textContent = 'Selected ✓';
+          btn.classList.add('picked');
         }
-        renderBag();
+        syncBag();
       });
-      rail.appendChild(card);
+      mosaicGrid.appendChild(card);
     });
 
-    // 4. Touchable Surface Lens
-    const touchStage = document.getElementById('touchStage');
-    function moveLens(clientX, clientY) {
-      const r = touchStage.getBoundingClientRect();
+    // 4. Touchable Magnifying Coral & Shoreline Lens
+    const lensBox = document.getElementById('lensBox');
+    function updateLoupe(clientX, clientY) {
+      const r = lensBox.getBoundingClientRect();
       const x = Math.min(Math.max(clientX - r.left, 0), r.width);
       const y = Math.min(Math.max(clientY - r.top, 0), r.height);
-      touchStage.style.setProperty('--lx', `${x}px`);
-      touchStage.style.setProperty('--ly', `${y}px`);
+      lensBox.style.setProperty('--lx', `${x}px`);
+      lensBox.style.setProperty('--ly', `${y}px`);
     }
-    touchStage.addEventListener('pointermove', (e) => moveLens(e.clientX, e.clientY));
-    touchStage.addEventListener('pointerdown', (e) => moveLens(e.clientX, e.clientY));
+    lensBox.addEventListener('pointermove', (e) => updateLoupe(e.clientX, e.clientY));
+    lensBox.addEventListener('pointerdown', (e) => updateLoupe(e.clientX, e.clientY));
   </script>
 </body>
 </html>
